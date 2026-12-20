@@ -1,0 +1,32 @@
+:root {
+  --bg: #10121c;
+  --surface: #1a1d2b;
+  --ink: #fff5e9;
+  --muted: #b4afbd;
+  --grid: rgb(255 220 191 / 0.048);
+  --pass: #ffab79;
+  --ember: #ff815a;
+  --fail: #ff737d;
+  --line: rgb(255 225 205 / 0.19);
+  --secondary: #d1cdd7;
+  --aqua: #80dad8;
+  --sky: #90abff;
+  --pad: 6vw;
+  --nav: 82px;
+  --cols: 12;
+  --gap: 24px;
+}
+[data-theme="light"] {
+  --bg: #fff8ed;
+  --surface: #fffdf8;
+  --ink: #2e1a18;
+  --muted: #79635b;
+  --grid: rgb(91 46 27 / 0.062);
+  --pass: #a13a1b;
+  --ember: #ae381c;
+  --fail: #ac2445;
+  --line: rgb(91 46 27 / 0.22);
+  --secondary: #634e47;
+  --aqua: #126669;
+  --sky: #384995;
+}

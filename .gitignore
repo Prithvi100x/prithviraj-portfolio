@@ -1,0 +1,13 @@
+.next
+out
+node_modules
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env*
+src/styles/*.css
+reports/
+
+/Prithviraj-Portfolio.html
+
+.vercel/

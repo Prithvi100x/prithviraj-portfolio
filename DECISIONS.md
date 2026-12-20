@@ -1,0 +1,54 @@
+# Proof of Work
+- Use AI Software Engineer as the masthead and the resume’s formal internship titles in the timeline.
+- Quote the approved 559-test snapshot and keep the 16-task evaluation separate from the test suite.
+- Pin cached compatible versions because the registry is unreachable and Fiber requires React below 19.3.
+- Bundle the official GreenSock React adapter and Latin fonts locally for offline compilation.
+- Export static routes so the site can run on static hosting or Vercel without a database.
+- Use CSS-compatible SCSS partials with a dependency-free fallback when Dart Sass is unavailable.
+- Show year of repository creation for published projects and the QSkill internship year for Gap Coach.
+- Use stable content hashes for timeline nodes and real Git hashes in the build log.
+- Re-typeset the download from the uploaded PDF’s extracted text because the original binary was unavailable.
+- Show the three requested projects in the Lab. Keep the other studies in search and the skills map.
+- Use the original Pablo terminal and ChemAxis landing image. Label the Agent’s Doc replay as a simulation and link the test report.
+- Use a transparent AI-assisted cutout of the supplied portrait, presented with warm monochrome toning.
+- Measure token contrast separately from browser accessibility and leave unavailable audit scores empty.
+- Keep the site private during review because the resume includes direct contact details.
+- Increase serif letter spacing after inspecting the desktop hero in Brave to keep the letterforms distinct.
+- Use Prithviraj in the interface, remove the monogram, and keep the formal name in the resume and existing external profile URLs.
+- Use apricot on charcoal and burnt orange on ivory, with one orbit motif linking the portrait to the field.
+- Align a hand-mapped SVG mesh to the cutout so interaction needs no camera, external face service or second WebGL context.
+- Use CSS text highlights to respond at word level without altering typesetting or text selection.
+
+- Share one WebGL canvas between the particle field and the gyroscope. Reserve space around the rings and respect reduced motion.
+- Place a calibrated reading indicator under the header and pair brand icons with accessible names.
+- Give the light and dark themes distinct skies. Keep the reading position fixed as an eclipse reveals the next theme.
+- Let five layers of a processor follow the five timeline entries. Retain direct links and readable dates.
+- Connect skills to named studies with both a constellation and a list so touch, keyboard and screen reader users can follow the same relationships.
+- End the page with an original vector shoreline. Keep the email and social links on plain backgrounds above it in both themes.
+- Pair Pablo’s real terminal with a task-by-task comparison and a labeled example run. Stop decorative grain motion and cap pixel density on high-resolution screens.
+- Close the native dialog at the end of the short exit fade so a longer header animation cannot block interaction.
+- Package a separate offline preview with embedded assets and a theme hint before the first paint.
+- Use native scroll on phones and touchscreens, skip the blocking boot there, and give the menu a thumb-reachable sheet with the current section marked.
+- Move three small highlights along the actual grid lines. Keep the backdrop independent of WebGL and freeze the lights for reduced motion.
+- Give the three projects individual illustrations and reflective frames. Use scroll and tap to reveal the lighting on a touchscreen and keep the controls still under reduced motion.
+- Keep the Lab shortcuts in view as visitors read each project on a phone. Open terminal and website images in a zoomable dialog so the page can scroll freely past them.
+- Anchor the five timeline links below the phone header. Match the highlighted layer to the leading edge of an entry and refresh scene positions after a demo changes height.
+- Keep the WebGL sculpture inside the About section, with a CSS orbit as a fallback while the canvas loads or when WebGL is unavailable. The Lab orbit uses the same light materials and stays clear of project text.
+- Pin the offline bundler and make Sass an optional peer so clean installs can use the CSS-compatible partials directly.
+- Build canonical and social links from the deployment origin. When no domain is configured, omit domain-specific tags and the sitemap. Display a revision only when Git or the deployment provides one.
+- Keep the opening test counter inline so first-time visitors can immediately use the hero. Defer the WebGL field until idle, slow its resting motion and suspend its scheduler behind dialogs and in hidden tabs. Use the lightweight orbital illustration with data saving enabled.
+- Show the five stages of each project as a connected diagram. Use vertical steps on narrow screens and keep all stages visible with reduced motion. Return archived studies to the Stack section.
+- Give the About section a hand-drawn underline and direct paths to the three demos. Mark the key result in each case study without hiding its evaluation context. The accents stay visible with motion disabled.
+- Include a repeatable browser check with the source so the offline preview can be tested without installing a browser driver. Keep this report separate from the public website.
+- Spell Resume with plain e characters throughout the interface. Retain the original PDF content. Select the full 1536 px cutout on high-density screens and large displays, and use the smaller image on compact 1× screens.
+- Embed just the glyphs for Prithviraj in the heading stylesheet so the name can render before the full serif font arrives. Keep the text selectable and expose one name to screen readers.
+- Let the first-visit highlight travel across the name and finish with an orbit around the period. Separate the lift from hover movement and stop on input. Keep both hero links available throughout.
+- Separate canvas resolution from point density. Antialias the rings and limit backing resolution on large screens while keeping one WebGL canvas.
+- Use project-specific tool links in the Lab and include every stack reference in its case study. Keep the skills buttons as filters. A separate external link opens the current skill’s documentation or an explainer in a new tab.
+- Animate the About text highlights and short light sweeps in reading order. Keep the FlyRank example and all three project links readable with scripts or motion disabled.
+
+- Refresh navigation and gyroscope measurements after moving between the case studies and the homepage.
+- Check for a usable WebGL2 context before loading the 3D scene. Leave the lightweight orbit in place if the probe fails.
+- Bound the dialog exit time, select timeline entries on tap and start the touch reflection timer when the highlight appears.
+- Ship a local preview together with the source and keep that preview out of the public static export and Vercel upload.
+- Limit the development server to the local machine and use one-second polling for changes to avoid exhausting file watchers. Keep these settings separate from the production build.

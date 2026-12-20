@@ -1,0 +1,7 @@
+.openai/
+.next/
+node_modules/
+out/
+reports/
+Prithviraj-Portfolio.html
+*.tsbuildinfo

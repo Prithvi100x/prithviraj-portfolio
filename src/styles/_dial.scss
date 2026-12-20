@@ -1,0 +1,183 @@
+header.wrap {
+  --read: 0%;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+}
+header.wrap:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 91%, transparent);
+  backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--line);
+  transition:
+    inset 0.42s,
+    border-radius 0.42s,
+    box-shadow 0.42s;
+}
+header.compact {
+  background: linear-gradient(var(--bg) 1px, transparent 16px);
+}
+header.compact:before {
+  inset: 5px calc(var(--pad) - 28px);
+  border-radius: 44px;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 12px 32px #0001;
+}
+header.compact .availability span:after {
+  animation-duration: 1.5s;
+}
+header .quick {
+  border-radius: 32px;
+  background: var(--surface);
+}
+header .dial {
+  position: relative;
+  flex: 0 1 600px;
+  max-width: 43vw;
+}
+header .dial nav.row {
+  justify-content: space-between;
+  margin: 0;
+  gap: clamp(10px, 1.55vw, 30px);
+  font-size: clamp(0.87rem, 1.08vw, 1.02rem);
+}
+.dial nav a {
+  gap: 6px;
+  position: relative;
+}
+.dial nav a:after {
+  display: none;
+}
+.dial a span {
+  display: flex;
+  overflow: clip;
+  line-height: 1.35;
+}
+.dial a i {
+  position: relative;
+  font-style: normal;
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.2, 1);
+}
+.dial a i:after {
+  position: absolute;
+  content: attr(data-char);
+  top: 100%;
+  left: 0;
+  color: var(--pass);
+}
+.dial a:is(:hover, :focus-visible) i {
+  transform: translateY(-100%);
+}
+.dial a svg {
+  color: var(--muted);
+}
+.dial a[aria-current],
+.dial a[aria-current] svg,
+.dial a:is(:hover, :focus-visible) svg {
+  color: var(--pass);
+}
+.dial a:is(:hover, :focus-visible) svg {
+  transform: translateY(-2px) rotate(-12deg);
+}
+.scale {
+  position: absolute;
+  bottom: -9px;
+  height: 14px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  pointer-events: none;
+}
+.scale i {
+  --peak: 0;
+  width: 1px;
+  background: var(--muted);
+  height: 3px;
+  opacity: calc(0.38 + var(--peak));
+  transform-origin: bottom;
+  transform: scaleY(calc(1 + 2.4 * var(--peak)));
+  transition:
+    transform 0.22s,
+    opacity 0.18s;
+}
+.scale i:nth-child(5n + 1) {
+  height: 6px;
+}
+.scale b {
+  position: absolute;
+  left: var(--read);
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 11px;
+  background: var(--pass);
+  box-shadow: 0 0 8px var(--pass);
+}
+.scale b:before {
+  content: "";
+  display: block;
+  margin: -3px -2px 0;
+  width: 6px;
+  height: 6px;
+  background: var(--pass);
+  transform: rotate(45deg);
+}
+header.compact .scale {
+  bottom: -6px;
+}
+@media (max-width: 1150px) {
+  .dial a svg {
+    display: none;
+  }
+  header .tools {
+    gap: 6px;
+  }
+}
+@media (max-width: 940px) {
+  header .dial {
+    position: absolute;
+    bottom: 5px;
+    left: var(--pad);
+    right: var(--pad);
+    max-width: none;
+  }
+  header .dial .scale,
+  header.compact .dial .scale {
+    bottom: 0;
+    height: 4px;
+  }
+  .scale i,
+  .scale i:nth-child(5n + 1) {
+    height: 2px;
+  }
+  .scale b {
+    height: 4px;
+  }
+  .scale b:before {
+    margin-top: -1px;
+  }
+  header.compact:before {
+    inset: 2px 6px;
+    border-radius: 20px;
+  }
+  header .tools {
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial a:is(:hover, :focus-visible) i,
+  .scale i {
+    transform: none;
+  }
+}
+
+header .dial nav a[aria-current="location"],
+header .dial nav a[aria-current="location"] svg {
+  color: var(--pass);
+}

@@ -1,0 +1,337 @@
+#stack h2 {
+  margin-bottom: clamp(18px, 2.4vw, 50px);
+}
+.starMap {
+  display: grid;
+  grid-template-columns: 42% 53%;
+  gap: 5%;
+  align-items: center;
+}
+.selectors p {
+  font-size: clamp(1.12rem, 1.6vw, 1.65rem);
+  line-height: 1.45;
+}
+.disciplines {
+  border-bottom: 1px solid var(--line);
+  margin-top: clamp(14px, 2vw, 48px);
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+}
+.disciplines button {
+  position: relative;
+  font-weight: 550;
+  color: var(--secondary);
+  padding-block: 11px;
+  font-size: clamp(0.875rem, 1.2vw, 1.2rem);
+  min-height: 44px;
+}
+.disciplines button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--pass);
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.disciplines button:hover,
+.disciplines button[aria-pressed="true"] {
+  color: var(--pass);
+}
+.disciplines button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.selectors .chips {
+  margin: 24px 0;
+  align-content: start;
+  min-height: 150px;
+}
+.selectors .chips button {
+  border-radius: 8px;
+  padding: 8px 13px;
+}
+.selectors .chips button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--pass);
+}
+.selectors .chips button[data-preview="true"] {
+  color: var(--bg);
+  background: var(--pass);
+  border-color: var(--pass);
+}
+.connections,
+.connections > div,
+.shortList,
+.extra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.connections {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 19px;
+  font: 500 clamp(1rem, 1.6vw, 1.6rem) var(--sans);
+}
+.connections .mono {
+  color: var(--secondary);
+  font-size: clamp(0.75rem, 1vw, 0.94rem);
+}
+.connections svg,
+.shortList {
+  color: var(--pass);
+}
+.shortList {
+  min-height: 3em;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  font-size: 1rem;
+}
+.shortList a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--line);
+}
+.shortList a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+.constellation {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--sky) 17%, transparent),
+    transparent 96%
+  );
+}
+.plot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.plot .starlight {
+  fill: var(--sky);
+  opacity: 0.74;
+}
+.satellite {
+  transform-origin: 250px 250px;
+  animation: driftOrbit 76s linear infinite;
+}
+.pulseLink {
+  animation: linkTravel 2.8s linear infinite;
+}
+@keyframes linkTravel {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes driftOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hub,
+.planet {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.hub {
+  top: 50%;
+  left: 50%;
+  width: 32%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--pass);
+  background: radial-gradient(
+    ellipse at 22% 12%,
+    color-mix(in srgb, var(--pass) 29%, var(--bg)),
+    var(--surface) 66%
+  );
+  box-shadow:
+    0 0 0 6px var(--bg),
+    0 0 0 7px var(--line),
+    0 0 48px color-mix(in srgb, var(--pass) 22%, transparent);
+}
+.hub:before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    var(--pass) 0 1deg,
+    transparent 1deg 6deg
+  );
+  mask-image: radial-gradient(closest-side, transparent 96%, black 97%);
+  animation: driftOrbit 34s linear infinite;
+}
+.hub > div {
+  display: grid;
+  justify-items: center;
+  gap: 2cqi;
+}
+.hub svg {
+  color: var(--pass);
+  width: 7cqi;
+  height: 7cqi;
+}
+.hub strong {
+  font: 520 clamp(0.69rem, 3cqi, 1.46rem)/1.16 var(--sans);
+  letter-spacing: -0.025em;
+}
+.planet {
+  width: 30%;
+  height: clamp(44px, 10cqi, 80px);
+  color: var(--secondary);
+}
+.planet span {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 9.5cqi, 75px);
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 50%;
+  transition:
+    box-shadow 0.4s,
+    transform 0.32s,
+    border-color 0.4s;
+}
+.planet strong {
+  position: absolute;
+  top: 102%;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font: 500 clamp(0.75rem, 2.9cqi, 1.3rem)/1.16 var(--sans);
+  background: var(--bg);
+}
+.planet[data-linked="true"] {
+  color: var(--pass);
+}
+.planet[data-linked="true"] span {
+  border-color: currentColor;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--pass) 30%, transparent);
+}
+.planet:is(:hover, :focus-visible) span {
+  transform: scale(1.14);
+  color: var(--aqua);
+  border-color: currentColor;
+}
+.extra {
+  margin-top: clamp(32px, 4vw, 80px);
+  gap: 16px 38px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+.extra .chips {
+  margin: 0;
+}
+.extra .chips span {
+  border: 0;
+  padding: 5px;
+}
+.extra h3 {
+  color: var(--secondary);
+}
+@media (max-width: 1100px) {
+  .starMap {
+    grid-template-columns: 45% 51%;
+    gap: 4%;
+  }
+  .selectors .chips button {
+    padding-inline: 10px;
+    font-size: 0.815rem;
+  }
+  .connections .mono {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 899px) {
+  .starMap {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .selectors {
+    width: 100%;
+  }
+  .selectors .chips {
+    min-height: 0;
+    margin-block: 17px;
+  }
+  .constellation {
+    width: min(100%, 560px);
+  }
+  .selectors p {
+    max-width: 50ch;
+  }
+  .disciplines {
+    max-width: 440px;
+  }
+  .shortList {
+    min-height: 44px;
+  }
+  .connections {
+    padding-top: 14px;
+  }
+  .extra {
+    margin-top: 22px;
+    padding-top: 24px;
+  }
+}
+@media (max-width: 500px) {
+  .hub strong {
+    font-size: clamp(0.65rem, 3.12cqi, 0.85rem);
+  }
+  .selectors .chips {
+    gap: 6px;
+  }
+  .selectors .chips button {
+    padding-inline: 9px;
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+  .shortList {
+    font-size: 0.875rem;
+    gap: 0 12px;
+  }
+  .constellation .planet strong {
+    padding: 3px 1px;
+  }
+  .planet span svg {
+    width: 18px;
+  }
+  .disciplines button {
+    font-size: 0.845rem;
+  }
+}
+@media (max-width: 375px) {
+  .connections .mono {
+    font-size: 0.69rem;
+  }
+  .connections {
+    font-size: 0.94rem;
+    gap: 4px;
+  }
+  .connections > div {
+    gap: 5px;
+  }
+  .connections svg {
+    width: 17px;
+  }
+}

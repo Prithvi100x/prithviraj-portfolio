@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prithviraj · Chrome checks for desktop and mobile</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12px 1vw;
+        background: #10111a;
+        color: white;
+        font: 15px/1.5 monospace;
+        overflow: hidden;
+      }
+      iframe {
+        border: 0;
+        position: absolute;
+        top: 132px;
+        transform-origin: top left;
+        pointer-events: none;
+      }
+      #d {
+        left: 1vw;
+      }
+      #m {
+        left: 74vw;
+      }
+      button {
+        border: 1px solid #51536b;
+        border-radius: 6px;
+        padding: 5px 9px;
+        color: #ffeddb;
+        background: #272737;
+        margin: 0 5px 3px 0;
+        cursor: pointer;
+      }
+      button:is(:focus-visible, :hover) {
+        background: #56352a;
+        border-color: #ff995d;
+      }
+      b {
+        color: #ffb47d;
+      }
+      pre,
+      b {
+        position: relative;
+        z-index: 2;
+        background: #10111a;
+      }
+      pre {
+        max-height: 65vh;
+        overflow: auto;
+      }
+      body:not([data-finished]) > button {
+        display: none;
+      }
+      pre {
+        margin: 0 0 6px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <b>Portfolio checks · Keep this tab visible until the tests finish.</b>
+    <pre>Loading Prithviraj’s desktop and mobile previews …</pre>
+    <script>
+      if (top === self) {
+        // This page is strictly a local verification tool. All portfolio code runs in
+        // disposable frames, with outgoing links intercepted before their defaults.
+
+        const raw = new TextDecoder().decode(
+          Uint8Array.from(atob("SOURCE_PREVIEW_HTML"), (c) => c.charCodeAt(0)),
+        );
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        // Wait for the actual state, particularly when the machine is busy
+        // painting two viewports. The assertions still run on timeout.
+        async function until(ready, limit = 2000) {
+          const deadline = performance.now() + limit;
+          while (!ready() && performance.now() < deadline) await wait(32);
+        }
+        const log = document.querySelector("pre");
+        // Give each frame its own first visit without changing real tab storage.
+        function watchName(returning) {
+          const entries = new Map(returning ? [["booted", "1"]] : []);
+          Object.defineProperty(window, "sessionStorage", {
+            value: {
+              getItem: (k) => entries.get(k) ?? null,
+              setItem: (k, v) => entries.set(k, v),
+            },
+          });
+          const stats = (window.entrance = { runs: 0, waves: 0, rings: 0 });
+          const watch = new MutationObserver(() => {
+            const root = document.querySelector("#home");
+            if (!root) return;
+            watch.disconnect();
+            const name = root.querySelector("[data-name]");
+            const box = () => {
+              const { x, y, width, height } = name.getBoundingClientRect();
+              return [x, y, width, height];
+            };
+            const intro = new MutationObserver(() => {
+              if (root.hasAttribute("data-intro")) {
+                stats.runs++;
+                stats.start = box();
+                stats.complete =
+                  name.innerText.replace(/\s/g, "") ===
+                  name.getAttribute("aria-label") + ".";
+                stats.inline = !root.querySelector(".boot").hidden;
+                stats.ready = [
+                  ...root.querySelectorAll("a[href='#lab'],a[download]"),
+                ].every(
+                  (a) =>
+                    a.offsetHeight > 0 &&
+                    getComputedStyle(a).pointerEvents !== "none",
+                );
+              } else {
+                stats.end = box();
+                stats.result = root.querySelector(".boot").textContent;
+                intro.disconnect();
+              }
+            });
+            intro.observe(root, {
+              attributes: true,
+              attributeFilter: ["data-intro"],
+            });
+            name.addEventListener("animationstart", (e) => {
+              if (e.animationName.includes("nameLight")) stats.waves++;
+              if (e.animationName.includes("firstOrbit")) stats.rings++;
+            });
+          });
+          watch.observe(document, { subtree: true, childList: true });
+        }
+        const frame = (id, w, h, reduce = false) => {
+          const el = document.createElement("iframe");
+          el.title = id;
+          el.setAttribute("aria-hidden", "true");
+          el.tabIndex = -1;
+          el.inert = true;
+          el.id = id;
+          el.width = w;
+          el.height = h;
+          const header =
+            '<script>window.draws=0;if(window.WebGL2RenderingContext){const gl=WebGL2RenderingContext.prototype,render=gl.drawElementsInstanced;gl.drawElementsInstanced=function(...args){window.draws++;return render.apply(this,args)}}window.addEventListener("unhandledrejection",e=>parent.record(String(e.reason)));window.addEventListener("error",e=>parent.record(e.message));document.addEventListener("click",e=>{const a=e.target.closest("a");if(a){e.preventDefault();if(a.hash)location.hash=a.hash}},true);' +
+            "(" +
+            watchName.toString() +
+            ")(" +
+            (id === "return") +
+            ");" +
+            (id === "fallback"
+              ? 'const context=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...opts){return type==="webgl2"?null:context.call(this,type,...opts)};'
+              : "") +
+            (["return", "interrupt"].includes(id)
+              ? "delete window.WebGL2RenderingContext;"
+              : "") +
+            (reduce
+              ? 'const mq=window.matchMedia.bind(window);window.matchMedia=q=>q.includes("prefers-reduced-motion")?mq(q.includes("reduce)")?"all":"not all"):mq(q);'
+              : "") +
+            "<\/script>";
+          el.srcdoc = raw.replace("<head>", "<head>" + header);
+          document.body.appendChild(el);
+          return el;
+        };
+        let passed = 0,
+          failures = [],
+          notes = [],
+          stage = "Loading";
+        const update = () => {
+          if (stage === "Done" || stage === "Stopped") {
+            document.title =
+              stage +
+              " · " +
+              passed +
+              " passed · " +
+              failures.length +
+              " errors · Prithviraj";
+            document.body.dataset.finished = "";
+            const title = document.querySelector("b");
+            title.textContent = failures.length
+              ? "Review the flagged checks below. Reload to test again."
+              : "All checks passed. Use the buttons below to compare layouts.";
+            title.style.color = failures.length ? "#ffb47d" : "#8ce7c2";
+          }
+          log.textContent =
+            stage +
+            "  |  " +
+            passed +
+            " passed, " +
+            failures.length +
+            " errors " +
+            failures.slice(0, 26).join(" · ") +
+            "  |  " +
+            notes.join(" / ");
+        };
+        window.record = (s) => {
+          failures.push(s);
+          update();
+        };
+        const test = (v, s) => {
+          if (v) passed++;
+          else failures.push(s);
+          update();
+        };
+        const desk = frame("d", 1440, 960),
+          phone = frame("m", 390, 844, true);
+        const fit = () => {
+          desk.style.transform =
+            "scale(" +
+            Math.min(
+              (innerWidth * 0.714) / desk.width,
+              (innerHeight - 144) / desk.height,
+            ) +
+            ")";
+          phone.style.transform =
+            "scale(" +
+            Math.min((innerWidth * 0.25) / 390, (innerHeight - 144) / 844) +
+            ")";
+        };
+        fit();
+        window.onresize = fit;
+        const sections = [
+          "case",
+          "process",
+          "menu",
+          "phone",
+          "home",
+          "about",
+          "lab",
+          "pablo",
+          "agents-doc",
+          "chemaxis",
+          "experience",
+          "stack",
+          "contact",
+          "theme",
+        ];
+        for (const id of sections) {
+          const btn = document.createElement("button");
+          btn.textContent = id;
+          btn.onclick = () => {
+            [desk, phone].forEach((el) => {
+              const d = el.contentDocument;
+              if (id === "case")
+                el.contentWindow.location.hash = "#/work/agents-doc/";
+              else if (id === "process")
+                d.querySelector(".process")?.scrollIntoView({
+                  block: "center",
+                });
+              else if (id === "theme") d.querySelector(".theme").click();
+              else if (id === "menu") {
+                if (d.querySelector("dialog[open]"))
+                  d.querySelector("dialog .close").click();
+                else if (el === phone) d.querySelector(".hamburger").click();
+              } else if (id === "phone") {
+                if (el === phone) return;
+                desk.width = desk.width === "390" ? 1440 : 390;
+                desk.height = desk.width === "390" ? 844 : 960;
+                fit();
+                return;
+              } else if (id === "contact")
+                el.contentWindow.scrollTo(0, d.body.scrollHeight);
+              else if (id === "home" && !d.getElementById("home"))
+                el.contentWindow.location.hash = "#home";
+              else d.getElementById(id)?.scrollIntoView();
+            });
+          };
+          document.body.append(btn);
+        }
+        async function check() {
+          // Slow devices can still be decoding the two embedded documents.
+          const waitForIntro = async (view) => {
+            for (let i = 0; i < 160; i++) {
+              if (view.contentWindow.entrance?.end) return;
+              await wait(50);
+            }
+          };
+          await wait(2300);
+          await waitForIntro(desk);
+          const d = desk.contentDocument,
+            w = desk.contentWindow,
+            q = (s) => d.querySelector(s),
+            all = (s) => [...d.querySelectorAll(s)],
+            m = phone.contentDocument;
+          const act = async (s, ms = 80) => {
+            q(s).click();
+            await wait(ms);
+          };
+          const key = async (k, ctrl = false) => {
+            w.dispatchEvent(
+              new w.KeyboardEvent("keydown", { key: k, ctrlKey: ctrl }),
+            );
+            await wait(400);
+          };
+          await d.fonts.ready;
+          function checkEntrance(win, label) {
+            const info = win.entrance;
+            test(
+              info.runs === 1 && info.complete,
+              label + " full name from start",
+            );
+            test(info.ready, label + " usable links during intro");
+            test(
+              info.waves === 10 && info.rings === 1,
+              label +
+                " single light and orbit " +
+                info.waves +
+                "/" +
+                info.rings,
+            );
+            test(
+              info.end &&
+                info.start.every((n, i) => Math.abs(n - info.end[i]) < 0.5),
+              label + " name moved " + JSON.stringify([info.start, info.end]),
+            );
+            test(
+              !win.document.querySelector("[data-intro]"),
+              label + " cleanup",
+            );
+            test(
+              [...win.document.fonts].some(
+                (f) =>
+                  f.family.includes("Prithviraj Display") &&
+                  f.status === "loaded",
+              ),
+              label + " heading font",
+            );
+          }
+          checkEntrance(w, "desktop");
+          test(
+            phone.contentWindow.entrance.runs === 0,
+            "no intro with reduced motion",
+          );
+          if (!w.matchMedia("(pointer: coarse)").matches)
+            test(
+              w.entrance.inline && w.entrance.result?.includes("559"),
+              "snapshot complete",
+            );
+          notes.push("name " + w.entrance.waves + " letters");
+          const initial = d.documentElement.dataset.theme;
+          const phonePhoto = m.querySelector("button[data-scan] img");
+          await phonePhoto.decode();
+          const expectedWidth = phone.contentWindow.matchMedia(
+            "(min-resolution:1.5dppx)",
+          ).matches
+            ? 1536
+            : 900;
+          test(
+            phonePhoto.naturalWidth === expectedWidth,
+            "phone photo source " + phonePhoto.naturalWidth,
+          );
+          notes.push("photo " + phonePhoto.naturalWidth + "px");
+          test(
+            all("#home a[download],#contact a[download]").length === 2 &&
+              all("#home a[download],#contact a[download]").every(
+                (n) => n.textContent.trim() === "Resume",
+              ),
+            "plain e",
+          );
+          test(
+            all("#lab .toolLink").length === 9 &&
+              all(".extra .toolLink").length === 7,
+            "linked project tools",
+          );
+          test(
+            q("#chemaxis .toolLink").href === "https://react.dev/learn",
+            "React reference",
+          );
+          test(
+            all(".toolLink").every(
+              (a) =>
+                a.protocol === "https:" &&
+                a.target === "_blank" &&
+                a.relList.contains("noopener"),
+            ),
+            "external reference targets",
+          );
+          test(q(".boot").hidden, "boot hidden");
+          if (w.draws > 0) {
+            const gl = q("canvas").getContext("webgl2");
+            test(gl?.getContextAttributes().antialias, "anti-aliasing");
+            notes.push(
+              gl?.getContextAttributes().antialias ? "AA on" : "AA unavailable",
+            );
+            const count = w.draws,
+              t0 = w.performance.now();
+            await wait(1060);
+            const fps = ((w.draws - count) * 1000) / (w.performance.now() - t0);
+            notes.push("idle " + fps.toFixed(1));
+            test(fps > 0 && fps < 36, "idle rate");
+            await key("r");
+            const behind = w.draws;
+            await wait(420);
+            test(behind === w.draws, "dialog pause");
+            await act("dialog .close", 570);
+            test(w.draws > behind, "dialog resume");
+          }
+
+          test(m.querySelectorAll("canvas").length === 0, "reduced canvas");
+          m.querySelector("button[data-scan]").click();
+          await wait(100);
+          test(!!m.querySelector("[data-scan=true]"), "mobile scan");
+          m.querySelector(".hamburger").click();
+          await wait(350);
+          test(
+            m.querySelectorAll("dialog[open] nav a").length === 5,
+            "mobile nav",
+          );
+          m.querySelector("dialog .close").click();
+          await until(() => !m.querySelector("dialog[open]"));
+          test(!m.querySelector("dialog[open]"), "close mobile");
+          const geom = async () => {
+            let theme = d.documentElement.dataset.theme;
+            stage = "Testing " + theme + " layouts";
+            for (const width of [
+              320, 360, 375, 390, 430, 667, 768, 844, 900, 941, 1024, 1280,
+              1920, 1440,
+            ]) {
+              desk.width = width;
+              desk.height =
+                {
+                  320: 568,
+                  360: 640,
+                  375: 667,
+                  390: 844,
+                  430: 932,
+                  667: 375,
+                  768: 1024,
+                  844: 390,
+                }[width] || 960;
+              fit();
+              await wait(240);
+              const rect = (s) => q(s).getBoundingClientRect(),
+                img = rect("button[data-scan] img"),
+                mesh = rect('button[data-scan] svg[viewBox="0 0 1536 1024"]'),
+                name = rect("h1"),
+                key = theme + width;
+              test(
+                d.documentElement.scrollWidth <= width,
+                "overflow " + key + " " + d.documentElement.scrollWidth,
+              );
+              test(
+                rect(".bio em").height <
+                  parseFloat(w.getComputedStyle(q(".bio em")).fontSize) * 1.5,
+                "about wrap " + key,
+              );
+              test(
+                rect(".inkLine").bottom < rect(".bioDetail").top,
+                "underline " + key,
+              );
+              test(
+                all(".bioProjects a").length === 3 &&
+                  all(".bioProjects a").every(
+                    (a) =>
+                      a.offsetHeight >= 44 &&
+                      a.getBoundingClientRect().right <= width &&
+                      q(a.hash)?.classList.contains("feature"),
+                  ),
+                "about links " + key,
+              );
+              test(
+                all(".bioDetail strong").every(
+                  (el) => el.getClientRects().length === 1,
+                ),
+                "highlight splits " + key,
+              );
+              test(
+                all(".toolLink").every(
+                  (a) =>
+                    a.offsetHeight >= 44 &&
+                    a.scrollWidth <= a.clientWidth + 1 &&
+                    a.getBoundingClientRect().right <= width + 1,
+                ),
+                "tool links " + key,
+              );
+              test(name.left >= 0 && name.right <= width, "name " + key);
+              const letters = all("[data-name]>span");
+              test(
+                letters.length === 11 &&
+                  letters.every(
+                    (letter) =>
+                      Math.abs(letter.getBoundingClientRect().y - name.y) < 1 &&
+                      w.getComputedStyle(letter).opacity === "1",
+                  ),
+                "name baseline " + key,
+              );
+              const dot = letters.at(-1).getBoundingClientRect();
+              test(
+                dot.right + dot.width * 0.3 <= width,
+                "dot clearance " + key,
+              );
+              test(
+                Math.abs(mesh.width - img.width) +
+                  Math.abs(mesh.top - img.top) <
+                  0.8,
+                "mesh " + key,
+              );
+              test(
+                width >= 667
+                  ? name.right < img.x + img.width * 0.335
+                  : rect("button[data-scan]").bottom <= name.top,
+                "portrait " + key,
+              );
+              test(
+                rect(".tools").right <= width + 1 &&
+                  rect(".tools").left > rect(".availability").right,
+                "header " + key,
+              );
+              test(rect(".address button").right <= width, "email " + key);
+              test(rect(".period span").right <= width, "dates " + key);
+              test(
+                rect(".stages button:last-child").right <=
+                  rect(".replay").right,
+                "panel " + key,
+              );
+              test(all("canvas").length <= 1, "canvases " + key);
+              test(
+                all(".projectHeading").every(
+                  (el) =>
+                    el.querySelector("h3").getBoundingClientRect().right <=
+                    el.querySelector(".model").getBoundingClientRect().left + 1,
+                ),
+                "title model " + key,
+              );
+              test(
+                all(
+                  ".stages button,.projectNav a,.hamburger,.theme,.processor a",
+                ).every(
+                  (el) =>
+                    el.offsetWidth === 0 ||
+                    (el.offsetHeight >= 44 && el.offsetWidth >= 44),
+                ),
+                "tap sizes " +
+                  key +
+                  all(
+                    ".stages button,.projectNav a,.hamburger,.theme,.processor a",
+                  )
+                    .filter(
+                      (el) =>
+                        el.offsetWidth > 0 &&
+                        (el.offsetWidth < 44 || el.offsetHeight < 44),
+                    )
+                    .map(
+                      (el) =>
+                        el.textContent.trim() +
+                        " " +
+                        el.offsetWidth +
+                        "x" +
+                        el.offsetHeight,
+                    )
+                    .join(" "),
+              );
+              test(
+                all(".deviceTitle,.stages,.projectNav,.connections").every(
+                  (el) => el.scrollWidth <= el.clientWidth + 1,
+                ),
+                "detail " + key,
+              );
+              if (width <= 430) {
+                const actBox = rect("#home a.btn:last-child");
+                test(
+                  actBox.bottom <= w.innerHeight + 1,
+                  "resume " + key + " " + actBox.bottom,
+                );
+                test(
+                  rect("#home a[aria-label=GitHub]").width >= 44,
+                  "socials " + key,
+                );
+                test(
+                  w.getComputedStyle(q(".projectNav")).position === "sticky",
+                  "sticky " + key,
+                );
+              }
+            }
+            notes.push(theme + " 14 widths");
+          };
+          await geom();
+          const flip = async () => {
+            const theme = d.documentElement.dataset.theme;
+            const pos = w.scrollY;
+            await act(".theme", 320);
+            const anim = d
+              .getAnimations()
+              .map((a) => a.effect?.pseudoElement)
+              .filter(Boolean);
+            notes.push(
+              anim.includes("::view-transition-new(flare)")
+                ? "corona"
+                : "fallback",
+            );
+            await until(
+              () =>
+                d.documentElement.dataset.theme !== theme &&
+                !d.documentElement.dataset.sweep &&
+                !d
+                  .getAnimations()
+                  .some((a) =>
+                    a.effect?.pseudoElement?.includes("view-transition"),
+                  ),
+              5000,
+            );
+            test(
+              d.documentElement.dataset.theme !== theme,
+              "switch from " + theme,
+            );
+            test(!d.documentElement.dataset.sweep, "cleanup " + theme);
+            test(
+              !d
+                .getAnimations()
+                .some((a) =>
+                  a.effect?.pseudoElement?.includes("view-transition"),
+                ),
+              "animation disposal",
+            );
+            test(Math.abs(w.scrollY - pos) < 4, "position " + theme);
+          };
+          await flip();
+          await geom();
+          stage = "Interactive checks";
+          const prev = m.documentElement.dataset.theme;
+          if (prev === initial) m.querySelector(".theme").click();
+          await wait(120);
+          test(all("#lab article").length === 3, "3 features");
+          test(all("#home a svg.mark").length === 3, "logos");
+          test(
+            all("a[download]").every((a) =>
+              a.href.startsWith("data:application/pdf;base64,JVBER"),
+            ),
+            "PDF",
+          );
+          test(
+            all('a[href^="#"]:not([href^="#/"])').every((a) =>
+              d.getElementById(a.hash.slice(1)),
+            ),
+            "anchors",
+          );
+          test(all(".processor a").length === 5, "5 stages");
+          const beforeInk =
+            q(".bioDetail strong").style.getPropertyValue("--ink-width");
+          const beforeRow =
+            q(".bioProjects a").style.getPropertyValue("--sweep-x");
+          q("#about").scrollIntoView();
+          await wait(800);
+          test(
+            w
+              .getComputedStyle(q(".inkLine path"))
+              .strokeDashoffset.replace("px", "") === "0",
+            "draw underline",
+          );
+          test(
+            Math.abs(q(".bearing").getBoundingClientRect().height) > 80,
+            "gyro bearing",
+          );
+          test(q(".panorama").hasAttribute("data-rest"), "pause offscreen");
+          test(
+            q(".bioDetail strong").style.getPropertyValue("--ink-width") !==
+              beforeInk,
+            "animated education",
+          );
+          test(
+            q(".bioProjects a").style.getPropertyValue("--sweep-x") !==
+              beforeRow,
+            "project reflection",
+          );
+          test(
+            !m
+              .querySelector(".bioDetail strong")
+              .style.getPropertyValue("--ink-width"),
+            "static highlight in reduced motion",
+          );
+          for (const a of all(".bioProjects a")) {
+            a.click();
+            await wait(720);
+            let dest = q(a.hash);
+            test(
+              Math.abs(dest.getBoundingClientRect().top) < 200,
+              "About to " + a.hash,
+            );
+          }
+          w.scrollTo(0, 0);
+          await wait(260);
+          const mq = (s) => m.querySelector(s),
+            mw = phone.contentWindow;
+          test(mq(".boot").hidden, "no boot");
+          const startGrid = q(".sunlight").style.transform,
+            motionGrid = mq(".sunlight").style.transform;
+          mq("button[data-scan]").click();
+          for (const id of ["pablo", "agents-doc", "chemaxis"]) {
+            const nav = mq('.projectNav a[href="#' + id + '"]');
+            nav.click();
+            await wait(450);
+            const navBox = mq(".projectNav").getBoundingClientRect();
+            const box = mq("#" + id + " .featureInfo").getBoundingClientRect();
+            test(
+              nav.getAttribute("aria-current") === "location",
+              "active " + id,
+            );
+            test(
+              navBox.top >= mq("header").getBoundingClientRect().bottom - 2 &&
+                navBox.top < 128 &&
+                box.top > navBox.bottom &&
+                box.top < 245,
+              "jump " +
+                id +
+                " " +
+                Math.floor(box.top) +
+                " / " +
+                Math.floor(navBox.top),
+            );
+            if (id !== "agents-doc") {
+              const start = mw.scrollY;
+              mq("#" + id + " .expandImage").click();
+              await wait(300);
+              test(mq(".imageZoom[open] img")?.complete, "zoom opening " + id);
+              for (let i = 2; i <= 4; i++) {
+                mq(".zoomBar button:last-child").click();
+                await wait(85);
+                test(
+                  mq(".imagePan").scrollWidth >=
+                    mq(".imagePan").clientWidth * i - 2,
+                  "zoom " + id + " " + i,
+                );
+              }
+              mq(".zoomBar button:first-of-type").click();
+              await wait(105);
+              test(
+                mq(".zoomBar output").textContent === "3×",
+                "zoom out " + id,
+              );
+              mq("dialog .close").click();
+              await wait(310);
+              test(
+                !mq("dialog[open]") && Math.abs(start - mw.scrollY) < 2,
+                "zoom restores " + id,
+              );
+            } else {
+              for (const btn of m.querySelectorAll(".stages button")) {
+                btn.click();
+                await wait(90);
+                test(
+                  btn.getAttribute("aria-pressed") === "true",
+                  "stage " + btn.textContent,
+                );
+              }
+            }
+          }
+          for (const btn of m.querySelectorAll(".processor a")) {
+            btn.click();
+            await until(
+              () =>
+                btn.hasAttribute("aria-current") &&
+                mq(btn.hash).getBoundingClientRect().top < 240,
+            );
+            const article = mq(btn.hash).getBoundingClientRect();
+            test(
+              article.top >= mq("header").getBoundingClientRect().bottom &&
+                article.top < 240,
+              "jump history " + btn.textContent + " " + Math.floor(article.top),
+            );
+            test(
+              btn.hasAttribute("aria-current"),
+              "history active " +
+                btn.textContent +
+                " actual " +
+                mq(".processor a[aria-current]")?.textContent,
+            );
+            test(
+              mq(".processor nav").getBoundingClientRect().top > 64 &&
+                mq(".processor nav").getBoundingClientRect().top < 88,
+              "sticky history " + btn.textContent,
+            );
+          }
+          test(
+            motionGrid === mq(".sunlight").style.transform,
+            "reduced movement",
+          );
+          mw.scrollTo(0, 0);
+          q("#pablo").scrollIntoView();
+          await wait(920);
+          test(startGrid !== q(".sunlight").style.transform, "scroll lights");
+          const touch = (el, kind, mode) => {
+            const r = el.getBoundingClientRect();
+            el.dispatchEvent(
+              new w.PointerEvent(kind, {
+                bubbles: true,
+                pointerType: mode,
+                clientX: r.left + 0.3 * r.width,
+                clientY: r.top + 0.2 * r.height,
+              }),
+            );
+          };
+          for (const feature of all(".feature")) {
+            const el = feature.querySelector(".exhibit");
+            touch(el, "pointermove", "mouse");
+            await until(() => feature.classList.contains("litProject"));
+            test(
+              feature.classList.contains("litProject") &&
+                el.style.getPropertyValue("--yaw") &&
+                q(".cursorLight.tracking"),
+              "shine " + feature.id,
+            );
+            touch(feature, "pointerleave", "mouse");
+            await wait(130);
+            test(
+              !feature.classList.contains("litProject"),
+              "leave " + feature.id,
+            );
+          }
+          const el = q(".exhibit");
+          touch(el, "pointerdown", "touch");
+          await until(() => q(".litProject"));
+          test(q(".litProject"), "touch light");
+          await until(() => !q(".litProject"));
+          test(!q(".litProject"), "touch clear");
+          notes.push("Lab jumps, zoom, touch");
+          w.scrollTo(0, 0);
+          await wait(240);
+          for (const cat of all(".disciplines button")) {
+            cat.click();
+            await wait(95);
+            for (const btn of all(".selectors .chips button")) {
+              btn.click();
+              await wait(55);
+              test(
+                btn.getAttribute("aria-pressed") === "true" &&
+                  q(".hub strong").textContent === btn.textContent.trim() &&
+                  all(".planet[data-linked=true]").length ===
+                    all(".shortList a").length &&
+                  all(".shortList a").length > 0,
+                "skill " + btn.textContent,
+              );
+              const ref = q(".connections .toolLink");
+              test(
+                ref.textContent.trim() === btn.textContent.trim() &&
+                  ref.href.startsWith("https://"),
+                "skill link " + btn.textContent,
+              );
+            }
+          }
+          for (const btn of all("#lab button[aria-pressed]")) {
+            btn.click();
+            await wait(90);
+            test(
+              btn.getAttribute("aria-pressed") === "true",
+              "Lab " + btn.textContent,
+            );
+          }
+          await act(".runDisplay button");
+          test(all(".runLine").length === 5, "replay");
+          await act("button[data-scan]");
+          test(q("[data-scan=true]"), "scan");
+          await act("button[data-scan]");
+          for (const [k, selector] of [
+            ["r", ".recruiter"],
+            ["b", ".drawer"],
+            ["k", ".palette"],
+          ]) {
+            await key(k, k === "k");
+            test(q("dialog[open]" + selector), selector);
+            await act("dialog .close", 400);
+            await until(() => !q("dialog[open]"));
+            test(!q("dialog[open]"), "close " + selector);
+          }
+          await key("g");
+          test(q(".grid.inspect"), "grid");
+          await key("g");
+          q("#experience").scrollIntoView();
+          await wait(500);
+          await flip();
+          await key("k", true);
+          const cmd = [...d.querySelectorAll("[cmdk-item]")].find((e) =>
+            e.textContent.includes("Contact"),
+          );
+          test(!!cmd, "commands search");
+          if (cmd) {
+            cmd.click();
+            await wait(600);
+            test(
+              !q("dialog[open]") &&
+                q("#contact").getBoundingClientRect().top < 180,
+              "command jump",
+            );
+          }
+          stage = "Checking routes";
+          const seen = q("canvas");
+          const cycle = [
+            "agents-doc",
+            "chemaxis",
+            "pablo",
+            "gap-coach",
+            "pablo",
+          ];
+
+          for (let i = 0; i < 10; i++) {
+            const slug = [
+              "pablo",
+              "agents-doc",
+              "chemaxis",
+              "pan-card-extractor",
+              "gap-coach",
+            ][i % 5];
+            phone.width = i < 5 ? 320 : 390;
+            mw.location.hash = "#/work/" + slug + "/";
+            w.location.hash = "#/work/" + slug + "/";
+            await wait(480);
+            test(q(".study")?.dataset.study === slug, "correct study " + i);
+            test(
+              q(".outcome mark")?.textContent?.length > 0,
+              "highlight " + slug,
+            );
+            test(q("canvas") === seen, "same canvas " + i);
+            test(
+              all(".study .toolLink").length > 0 &&
+                all(".study .toolLink").every(
+                  (a) => a.protocol === "https:" && a.target === "_blank",
+                ),
+              "study links " + i,
+            );
+            test(
+              [...m.querySelectorAll(".study .toolLink")].every(
+                (a) =>
+                  a.offsetHeight >= 44 &&
+                  a.getBoundingClientRect().right <= mw.innerWidth + 1,
+              ),
+              "phone study links " + i,
+            );
+            test(all(".process li").length === 5, "five steps " + i);
+            test(
+              q(".next")?.hash === "#/work/" + cycle[i % 5] + "/",
+              "cycle " + i,
+            );
+            test(
+              q(".caseRail a")?.hash === (i % 5 < 3 ? "#" + slug : "#stack"),
+              "return " + i,
+            );
+            test(
+              mq(".study")?.dataset.study === slug &&
+                m.documentElement.scrollWidth === mw.innerWidth,
+              "phone route " + i,
+            );
+            test(
+              mq(".process ol")?.children.length === 5,
+              "phone process " + i,
+            );
+            test(
+              [...m.querySelectorAll(".caseRail a, .actionSet a,.next")].every(
+                (n) => n.offsetHeight >= 44,
+              ),
+              "phone links " + i,
+            );
+            test(
+              mq(".caseRail")?.getBoundingClientRect().top >=
+                mq("header").getBoundingClientRect().bottom - 3,
+              "phone header " + i,
+            );
+            if (i < 5) {
+              mq(".process")?.scrollIntoView({ block: "center" });
+              await wait(150);
+              test(
+                mq(".process")?.dataset.visible === "true",
+                "phone visibility " + i,
+              );
+            }
+
+            test(
+              q(".study h1") && all("canvas").length <= 1,
+              "study " + i + " " + slug,
+            );
+          }
+          await act(".caseRail a", 800);
+          test(
+            q("#stack") &&
+              Math.abs(q("#stack").getBoundingClientRect().top) < 165,
+            "return stack",
+          );
+          await act("#agents-doc .actionSet .btn", 580);
+          test(q(".study")?.dataset.study === "agents-doc", "case action");
+          await act(".next", 560);
+          test(q(".study")?.dataset.study === "chemaxis", "next click");
+          await act(".caseRail a", 890);
+          test(
+            q("#chemaxis") &&
+              Math.abs(q("#chemaxis").getBoundingClientRect().top) < 210,
+            "return lab",
+          );
+          w.location.hash = "#/missing/";
+          await wait(400);
+          test(q(".lost h1")?.textContent === "404", "404");
+          await act(".lost a", 850);
+          test(q("#home") && w.scrollY < 30, "404 returns home");
+          mw.location.hash = "#home";
+          await wait(480);
+          w.location.hash = "#home";
+          await wait(900);
+          test(q("#home") && all("canvas").length <= 1, "home");
+          test(
+            !q("[data-intro]") && w.entrance.runs === 1,
+            "no replay after project navigation",
+          );
+          notes.push("10 routes, " + all("canvas").length + " canvas");
+          stage = "Checking mobile fallback";
+          update();
+          const fb = frame("fallback", 375, 667);
+          fb.style.left = "1vw";
+          await wait(1700);
+          await waitForIntro(fb);
+          const fd = fb.contentDocument,
+            fw = fb.contentWindow,
+            fq = (s) => fd.querySelector(s);
+          test(!fq("canvas"), "WebGL-free");
+          test(!fw.draws && fq("#home"), "site usable after WebGL refusal");
+          checkEntrance(fw, "phone");
+          test(!fw.entrance.inline, "phone skips counter");
+          test(fq(".boot").hidden, "phone opening");
+          test(fq(".spinner .spinMotion").offsetWidth > 100, "fallback rings");
+          test(fq(".labTitle .armillary").offsetWidth > 60, "Lab orbit");
+          fq(".spinner").click();
+          await wait(120);
+          test(
+            fq(".spinner .spinMotion").getAnimations().length > 0,
+            "fallback spin",
+          );
+          const angle = fq(".labTitle .skyRotor").style.transform;
+          fq("#lab").scrollIntoView();
+          await wait(750);
+          test(fq(".labTitle .skyRotor").style.transform !== angle, "rotation");
+          test(
+            fd.documentElement.scrollWidth === fw.innerWidth,
+            "mobile width",
+          );
+          const shot = fq("#chemaxis .exhibit"),
+            foil = shot.querySelector(".foilStrip"),
+            shineStart = foil.style.transform;
+          shot.scrollIntoView({ block: "center" });
+          await wait(840);
+          test(foil.style.transform !== shineStart, "mobile shine");
+          test(
+            fq(".projectNav a[aria-current]").hash === "#chemaxis",
+            "mobile sticky",
+          );
+          fq(".hamburger").click();
+          await wait(410);
+          test(fq(".menu nav [aria-current]")?.hash === "#lab", "menu chapter");
+          fq(".menu .close").click();
+          await until(() => !fq("dialog[open]"));
+          test(!fq("dialog[open]"), "dismiss mobile");
+          fw.location.hash = "#/work/agents-doc/";
+          await wait(630);
+          test(
+            fq(".study h1") && fd.documentElement.scrollWidth === fw.innerWidth,
+            "mobile study",
+          );
+          fb.remove();
+          notes.push("mobile without WebGL");
+          stage = "Checking return visits";
+          update();
+          const again = frame("return", 390, 844);
+          const interrupt = frame("interrupt", 1024, 768);
+          interrupt.style.transform = "scale(0.5)";
+          for (
+            let i = 0;
+            i < 80 && !interrupt.contentDocument.querySelector("[data-intro]");
+            i++
+          )
+            await wait(20);
+          const sw = interrupt.contentWindow;
+          test(sw.entrance.runs === 1, "interruption started");
+          sw.dispatchEvent(new sw.PointerEvent("pointerdown"));
+          await wait(200);
+          test(
+            !sw.document.querySelector("[data-intro]") &&
+              sw.document.querySelector(".boot")?.hidden,
+            "pointer immediately ends intro",
+          );
+          test(
+            again.contentDocument.querySelector("[data-name]") &&
+              again.contentWindow.entrance.runs === 0 &&
+              !again.contentDocument.querySelector("[data-intro]"),
+            "return visit skips intro",
+          );
+          again.remove();
+          interrupt.remove();
+          notes.push("return and skip");
+          // Exercise the persistent header after the project and 404 round trips.
+          stage = "Checking the header, summary and contact controls";
+          async function walkHome(view, mobile) {
+            const win = view.contentWindow;
+            const doc = win.document;
+            const find = (selector) => doc.querySelector(selector);
+            const label = mobile ? "phone " : "desktop ";
+            const verify = (value, name) => test(value, label + name);
+            async function press(selector, duration = 380) {
+              const el = find(selector);
+              if (!el) throw Error(label + "missing " + selector);
+              el.click();
+              await wait(duration);
+              if (
+                selector.startsWith(".menu nav a") ||
+                selector === ".summary .row button" ||
+                selector === "dialog .close"
+              )
+                await until(() => !find("dialog[open]"));
+            }
+            const homePdf = find("#home a[download]");
+            const address = find("#contact .address a");
+            verify(address.href === "mailto:" + address.textContent, "email");
+            verify(
+              homePdf.download === "Prithviraj-Resume.pdf" &&
+                homePdf.href === find("#contact a[download]").href,
+              "same PDF",
+            );
+            for (const name of ["GitHub", "LinkedIn", "X"]) {
+              const selector = ' a[aria-label="' + name + '"]';
+              const first = find("#home" + selector);
+              const last = find("#contact" + selector);
+              verify(
+                first.href === last.href &&
+                  first.target === "_blank" &&
+                  last.target === "_blank",
+                name,
+              );
+            }
+            await press(".quick");
+            verify(
+              doc.querySelectorAll('.summary a[href^="#/work/"]').length ===
+                3 &&
+                find(".recruiter[open] [download]")?.href === homePdf.href &&
+                find('.summary a[href^="mailto:"]')?.href === address.href,
+              "summary links",
+            );
+            verify(
+              find(".summary").scrollWidth <= find(".summary").clientWidth + 1,
+              "summary width",
+            );
+            await press(".summary .row button", 500);
+            verify(!find("dialog[open]"), "full view");
+            await press('#home a[href="#lab"]', mobile ? 300 : 1300);
+            verify(
+              Math.abs(find("#lab").getBoundingClientRect().top) < 205,
+              "Lab button",
+            );
+            await press(".availability", mobile ? 320 : 1300);
+            verify(win.scrollY < 10, "home link");
+            const coast = find(".rising").getAttribute("transform");
+            for (const id of [
+              "about",
+              "lab",
+              "experience",
+              "stack",
+              "contact",
+            ]) {
+              if (mobile) await press(".hamburger");
+              const menu = mobile ? ".menu nav" : ".dial nav";
+              const link = menu + ' a[href="#' + id + '"]';
+              verify(find(link)?.offsetWidth > 0, id + " visible link");
+              await press(link, mobile ? 450 : 1050);
+              const top = find("#" + id).getBoundingClientRect().top;
+              verify(
+                top >= -5 && top < 205,
+                id + " destination " + Math.round(top),
+              );
+              verify(!find("dialog[open]"), id + " menu closed");
+              verify(
+                find('.dial nav a[aria-current="location"]')?.hash === "#" + id,
+                id + " active after returning home",
+              );
+              if (id === "about" && !mobile) {
+                let spins = 0;
+                win.addEventListener("spin", () => spins++, { once: true });
+                await press(".spinner", 170);
+                verify(
+                  spins || find(".spinMotion").getAnimations().length,
+                  "spin control",
+                );
+              }
+            }
+            // Simulate allowed and denied clipboard operations inside the test
+            // frame only. Do not replace anything on the visitor's clipboard.
+            const writes = [];
+            const clipboard = Object.getOwnPropertyDescriptor(
+              win.navigator,
+              "clipboard",
+            );
+            const exec = Object.getOwnPropertyDescriptor(doc, "execCommand");
+            try {
+              Object.defineProperty(win.navigator, "clipboard", {
+                configurable: true,
+                value: { writeText: async (value) => writes.push(value) },
+              });
+              await press("#contact .address button", 160);
+              verify(
+                writes[0] === address.textContent &&
+                  find("#contact output").textContent === "Email copied",
+                "copy success",
+              );
+              win.navigator.clipboard.writeText = async () => {
+                throw new Error("Denied");
+              };
+              doc.execCommand = () => false;
+              await press("#contact .address button", 140);
+              verify(
+                find("#contact output").textContent.includes(
+                  "Copy unavailable",
+                ) && !find("textarea"),
+                "copy fallback",
+              );
+            } finally {
+              if (clipboard)
+                Object.defineProperty(win.navigator, "clipboard", clipboard);
+              else delete win.navigator.clipboard;
+              if (exec) Object.defineProperty(doc, "execCommand", exec);
+              else delete doc.execCommand;
+            }
+            win.scrollTo(0, doc.body.scrollHeight);
+            await wait(750);
+            if (!mobile)
+              verify(
+                coast !== find(".rising").getAttribute("transform"),
+                "coast motion",
+              );
+            verify(
+              find("footer").getBoundingClientRect().bottom <=
+                win.innerHeight + 2,
+              "footer",
+            );
+            await press("footer button");
+            verify(
+              doc.querySelectorAll("dialog.drawer[open] .toolLink").length > 3,
+              "build drawer",
+            );
+            await press("dialog .close");
+            await press(".toTop", mobile ? 380 : 1500);
+            verify(win.scrollY < 15, "back to top");
+            notes.push(label + "header and footer");
+          }
+          await walkHome(desk, false);
+          await walkHome(phone, true);
+          stage = "Done";
+          update();
+          if (
+            m.documentElement.dataset.theme === d.documentElement.dataset.theme
+          )
+            m.querySelector(".theme").click();
+        }
+        check().catch((e) => {
+          stage = "Stopped";
+          window.record(e.message);
+        });
+      }
+    </script>
+  </body>
+</html>

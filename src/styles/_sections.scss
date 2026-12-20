@@ -1,0 +1,138 @@
+.block {
+  padding-block: clamp(72px, 8vw, 150px);
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.block:before,
+.block:after {
+  content: "+";
+  font: 1.1rem/1 var(--mono);
+  position: absolute;
+  top: -0.55rem;
+  left: -0.34rem;
+  color: var(--muted);
+}
+.block:after {
+  left: auto;
+  right: -0.34rem;
+}
+.block h2 {
+  margin-bottom: clamp(32px, 4vw, 80px);
+}
+.block p {
+  color: var(--secondary);
+  max-width: 60ch;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.accent {
+  color: var(--pass);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7vw;
+}
+#about {
+  grid-template-columns: 1.5fr 1fr;
+}
+#about .bio {
+  font: 400 clamp(2.6rem, 5.7vw, 8.6rem)/1.06 var(--serif);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.now {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+.now span {
+  color: var(--ink);
+}
+.now p {
+  margin-top: 6px;
+}
+.bars {
+  display: grid;
+  gap: 18px;
+  margin-top: 32px;
+}
+.bars .row {
+  justify-content: space-between;
+}
+.bars strong {
+  font-size: 1.25rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0 32px;
+}
+.chips span,
+.chips button {
+  font: 400 0.875rem var(--mono);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.chips button {
+  min-height: 44px;
+  background: var(--bg);
+}
+.chips button[aria-pressed="true"] {
+  background: var(--pass);
+  color: var(--bg);
+}
+#contact {
+  min-height: 82svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#contact h2 {
+  max-width: 16ch;
+  font-size: clamp(4rem, 8vw, 10rem);
+  text-wrap: balance;
+}
+.address {
+  margin-top: 32px;
+  font-size: clamp(1.1rem, 2.4vw, 3rem);
+  letter-spacing: -0.04em;
+}
+#contact output {
+  min-height: 32px;
+  color: var(--pass);
+}
+.socials {
+  margin-top: 54px;
+  flex-wrap: wrap;
+}
+.socials span {
+  margin-left: auto;
+}
+.socials a {
+  padding-block: 10px;
+}
+.study {
+  padding-top: 64px;
+}
+.study h1 {
+  font-size: clamp(4rem, 11vw, 14rem);
+  margin-block: 44px 26px;
+}
+.study > p {
+  font-size: clamp(1.4rem, 2.35vw, 3rem);
+  max-width: 38ch;
+  letter-spacing: -0.03em;
+  line-height: 1.34;
+}
+.study .block h2 {
+  margin-bottom: 12px;
+}
+.study .block p {
+  margin-bottom: 40px;
+}
+.next {
+  display: grid;
+  gap: 20px;
+}

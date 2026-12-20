@@ -1,0 +1,187 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+}
+.grid {
+  position: fixed;
+  inset: 0 var(--pad);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  pointer-events: none;
+  z-index: -2;
+  border-right: 1px solid var(--grid);
+  background: linear-gradient(var(--grid) 1px, transparent 1px) 0 var(--nav) /
+    100% calc((100dvh - var(--nav) - 78px) / 6);
+}
+.grid i {
+  border-left: 1px solid var(--grid);
+  position: relative;
+}
+.grid i:nth-child(3n + 1):before,
+.grid i:last-of-type:after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: calc(var(--nav) - 5px);
+  bottom: 0;
+  width: 9px;
+  background:
+    linear-gradient(var(--muted), var(--muted)) 4px 0/1px 9px no-repeat,
+    linear-gradient(var(--muted), var(--muted)) 0 4px/9px 1px no-repeat;
+  opacity: 0.7;
+}
+.grid i:last-of-type:after {
+  left: auto;
+  right: -5px;
+}
+.grid.inspect {
+  z-index: 30;
+  background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0/100% 8px;
+}
+.inspect i {
+  background: color-mix(in srgb, var(--pass) 12%, transparent);
+  margin-inline: calc(var(--gap) / 2);
+}
+.inspect output {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--pass);
+  color: var(--bg);
+  white-space: nowrap;
+  padding: 8px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --cols: 8;
+    --gap: 18px;
+    --pad: 5vw;
+  }
+  .grid i:nth-of-type(n + 9) {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --cols: 4;
+    --gap: 14px;
+    --nav: 68px;
+  }
+  .grid i:nth-of-type(n + 5) {
+    display: none;
+  }
+}
+
+/* A measured viewport keeps the traveling highlights on the ruled lines
+   while a phone's address bar opens or collapses. */
+.grid {
+  height: 100dvh;
+  bottom: auto;
+  padding-top: var(--nav);
+  overflow: clip;
+  overflow-clip-margin: 9px;
+}
+.grid i {
+  margin-top: calc(0px - var(--nav));
+}
+.gridLight {
+  --spark: #ff9857;
+  --axis: clamp(140px, 25vw, 440px);
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: 0;
+  top: 0;
+  color: var(--spark);
+  opacity: 0.62;
+  will-change: transform;
+}
+.skylight {
+  --spark: #8eabff;
+  opacity: 0.54;
+}
+[data-theme="light"] .gridLight {
+  --spark: #e65b1b;
+  opacity: 0.52;
+}
+[data-theme="light"] .skylight {
+  --spark: #3855bc;
+  opacity: 0.39;
+}
+.grid .cursorLight {
+  --axis: clamp(140px, 19vw, 308px);
+  opacity: 0;
+  transition: opacity 0.42s;
+}
+.grid .cursorLight.tracking {
+  opacity: 0.83;
+  transition-duration: 0.13s;
+}
+.gridLight b {
+  position: absolute;
+  top: 0;
+  left: calc(var(--axis) * -0.5);
+  width: var(--axis);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    currentColor 42%,
+    var(--ink),
+    currentColor 58%,
+    transparent
+  );
+  opacity: var(--across, 0);
+}
+.gridLight b + b {
+  transform: rotate(90deg);
+  opacity: var(--down, 0);
+}
+.gridLight b:before,
+.gridLight b:after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+  background: radial-gradient(closest-side, currentColor, transparent);
+  opacity: 0.32;
+}
+.gridLight b:after {
+  inset: -38px -10%;
+  opacity: 0.12;
+}
+.gridLight em {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: -2px;
+  top: -2px;
+  border: 1px solid currentColor;
+  background: #fff4dd;
+  transform: rotate(45deg);
+  box-shadow:
+    0 0 7px 1px currentColor,
+    0 0 18px currentColor;
+}
+.grid.inspect {
+  overflow: visible;
+}
+.grid.inspect .gridLight {
+  display: none;
+}
+@media (max-width: 767px) {
+  .gridLight {
+    --axis: min(58vw, 235px);
+  }
+  .gridLight b:after {
+    inset: -21px -3%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grid .cursorLight {
+    display: none;
+  }
+  .gridLight {
+    will-change: auto;
+  }
+}

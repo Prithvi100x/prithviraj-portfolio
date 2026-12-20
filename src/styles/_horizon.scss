@@ -1,0 +1,204 @@
+#contact {
+  min-height: 0;
+  display: block;
+  text-align: center;
+  padding-bottom: 0;
+}
+#contact .chapterLabel {
+  justify-content: center;
+}
+#contact h2 {
+  margin: 0 auto 24px;
+  max-width: none;
+  letter-spacing: -0.04em;
+  font-size: clamp(4rem, 9.3vw, 12rem);
+}
+#contact h2 em {
+  font-weight: 400;
+}
+#contact p {
+  margin: auto;
+  max-width: 48ch;
+}
+.address {
+  justify-content: center;
+  margin: clamp(24px, 2.8vw, 48px) auto 3px;
+  gap: 8px;
+}
+.address a {
+  transition:
+    color 0.25s,
+    box-shadow 0.25s;
+  box-shadow: 0 1px var(--pass);
+}
+.address a:hover {
+  box-shadow: 0 3px var(--pass);
+}
+.address button {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  margin-left: 8px;
+}
+.address button:hover {
+  background: var(--surface);
+}
+#contact output {
+  display: block;
+  font-size: 0.9rem;
+  min-height: 22px;
+}
+#contact .socials {
+  margin-top: 12px;
+  justify-content: center;
+  gap: 10px clamp(18px, 3.4vw, 58px);
+}
+#contact .socials span {
+  margin: 0;
+}
+.panorama {
+  --twilight: #323657;
+  --afterglow: #c68080;
+  --halo: #e2b7ab;
+  --water: #67678e;
+  --coast: #10121c;
+  --disc-top: #fff4d6;
+  --disc-base: #ffaf77;
+  --moon: #323550;
+  --ridge-1: #865e79;
+  --ridge-2: #454567;
+  --ridge-3: #27263f;
+  margin: 8px calc(0px - var(--pad)) 0;
+  overflow: hidden;
+  height: clamp(236px, 26.8vw, 620px);
+  pointer-events: none;
+}
+[data-theme="light"] .panorama {
+  --twilight: #ffcb86;
+  --afterglow: #f4956e;
+  --halo: #fff2a1;
+  --water: #f9b284;
+  --coast: #3a2225;
+  --disc-top: #fffce6;
+  --disc-base: #ffdf68;
+  --moon: #fff4ae;
+  --ridge-1: #dc8062;
+  --ridge-2: #b95139;
+  --ridge-3: #77393a;
+}
+.panorama svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.panorama .lunarShade {
+  display: block;
+}
+[data-theme="light"] .lunarShade,
+[data-theme="light"] .twinkles {
+  display: none;
+}
+[data-theme="dark"] .birds {
+  display: none;
+}
+.twinkles {
+  mask-image: linear-gradient(transparent, #000 30%, transparent 63%);
+}
+.skyOrbit {
+  transform-origin: 720px 212px;
+  animation: driftOrbit 31s linear infinite;
+}
+.beacon {
+  animation: signalFade 4s ease-in-out infinite alternate;
+}
+.reflection {
+  animation: waterDrift 3.2s ease-in-out infinite alternate;
+}
+.reflection + .reflection {
+  animation-delay: -2.3s;
+}
+@keyframes signalFade {
+  0%,
+  30% {
+    opacity: 0.05;
+  }
+  90%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes waterDrift {
+  0% {
+    translate: -8px 0;
+  }
+  100% {
+    translate: 8px 2px;
+  }
+}
+footer.wrap {
+  background: var(--bg);
+  gap: 14px 24px;
+  border: 0;
+  padding-block: 24px;
+}
+footer.wrap .mono {
+  font-size: 0.78rem;
+}
+footer.wrap button {
+  min-height: 44px;
+}
+footer .toTop {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+}
+footer .toTop svg {
+  transition: transform 0.3s;
+}
+footer .toTop:hover svg {
+  transform: translateY(-4px);
+}
+[data-theme="light"] footer.wrap {
+  background: #3a2225;
+  color: #fff2e3;
+  --pass: #ffc183;
+}
+@media (max-width: 899px) {
+  .panorama {
+    height: clamp(215px, 33vw, 284px);
+  }
+  #contact h2 {
+    max-width: 12ch;
+    font-size: clamp(4.2rem, 13vw, 7rem);
+  }
+}
+@media (max-width: 510px) {
+  #contact .socials {
+    font-size: 0.89rem;
+    column-gap: 13px;
+  }
+  .address {
+    font-size: 4.95vw;
+    gap: 0;
+  }
+  .address button {
+    margin-left: 6px;
+  }
+  #contact .socials span {
+    width: 100%;
+  }
+  .panorama {
+    height: 206px;
+  }
+  footer.wrap {
+    font-size: 0.83rem;
+    column-gap: 7px;
+    row-gap: 8px;
+  }
+  footer .toTop {
+    gap: 4px;
+  }
+  footer.wrap .mono {
+    font-size: 0.73rem;
+  }
+}

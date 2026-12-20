@@ -1,0 +1,545 @@
+/* Project illustrations, surface reflections and image inspection */
+.feature,
+.exhibit {
+  --glint: #ffae64;
+  --foil: #fff3c6;
+}
+#agents-doc,
+.exhibit.agents-doc {
+  --glint: #ff737f;
+  --foil: #ffcfaf;
+}
+#chemaxis,
+.exhibit.chemaxis {
+  --glint: #5ae2cf;
+  --foil: #ccffef;
+}
+.projectHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.model {
+  width: clamp(68px, 6.35vw, 118px);
+  flex: none;
+  isolation: isolate;
+  position: relative;
+  pointer-events: none;
+  perspective: 410px;
+}
+.model:before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glint) 24%, transparent),
+    transparent
+  );
+}
+.model:after {
+  content: "";
+  position: absolute;
+  inset: auto 12% -5% 12%;
+  height: 9%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glint) 45%, transparent),
+    transparent
+  );
+}
+.model svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 5px #19071421);
+  transition:
+    scale 0.38s,
+    filter 0.38s;
+}
+.vital {
+  filter: drop-shadow(0 0 3px #ff783c);
+}
+.feature:is(.litProject, :focus-within) .model svg {
+  scale: 1.09;
+  filter: drop-shadow(
+    0 0 9px color-mix(in srgb, var(--glint) 42%, transparent)
+  );
+}
+.feature h3 {
+  font-size: clamp(3.55rem, 6.2vw, 9.1rem);
+  line-height: 1.14;
+}
+.feature h3 a {
+  display: block;
+  position: relative;
+}
+.feature h3 a:after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--pass), var(--glint), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.42s;
+}
+.feature:is(.litProject, :focus-within) h3 a:after {
+  transform: scaleX(1);
+}
+.feature .fact {
+  display: flex;
+}
+.exhibit {
+  --pitch: 0deg;
+  --yaw: 0deg;
+  --shine-x: 70%;
+  --shine-y: 35%;
+  perspective: 1150px;
+  background-clip: padding-box;
+  transition:
+    box-shadow 0.45s,
+    border-color 0.4s;
+}
+.exhibit:before {
+  background: radial-gradient(circle, #fff6dd5c 0.75px, transparent 1px)
+    50%/13px 13px;
+}
+.exhibit.pablo {
+  background:
+    radial-gradient(ellipse at 100% 100%, #ffb561, transparent 67%),
+    linear-gradient(141deg, #211c32 8%, #814033 65%, #ec6731);
+}
+.exhibit.agents-doc {
+  background:
+    radial-gradient(ellipse at 0 0, #f47868, transparent 80%),
+    linear-gradient(145deg, #8e2a43, #36172f 70%, #231425);
+}
+.exhibit.chemaxis {
+  background:
+    radial-gradient(ellipse at 6% 100%, #89e8bc, transparent 70%),
+    linear-gradient(135deg, #14675e, #132538);
+}
+.exhibit .viewer,
+.exhibit .replay {
+  position: relative;
+  transform: rotateX(var(--pitch)) rotateY(var(--yaw));
+  box-shadow:
+    0 17px 29px -6px #110d1a73,
+    0 2px 5px #0e03082b,
+    inset 0 0 0 1px #ffffff0e;
+  transition:
+    transform 0.34s cubic-bezier(0.2, 0.7, 0.35, 1),
+    box-shadow 0.4s;
+}
+.litProject .exhibit,
+.exhibit:is(.litProject, :focus-within) {
+  box-shadow:
+    0 14px 44px -20px color-mix(in srgb, var(--glint) 64%, transparent),
+    0 9px 30px -14px #16091650;
+  border-color: color-mix(in srgb, var(--glint) 70%, transparent);
+}
+.litProject .viewer,
+.litProject .replay {
+  transform: rotateX(var(--pitch)) rotateY(var(--yaw)) translateZ(9px);
+  box-shadow:
+    0 20px 40px -7px #110d1a7a,
+    0 2px 6px #0e03082b;
+}
+.rimLight,
+.foilStrip,
+.exhibit:after {
+  position: absolute;
+  display: block;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.rimLight {
+  background: radial-gradient(
+    ellipse 57% 70% at var(--shine-x) var(--shine-y),
+    var(--foil),
+    transparent
+  );
+}
+.foilStrip {
+  opacity: 0.9;
+  inset: 0 auto 0 0;
+  width: 60%;
+  transform: translateX(-125%);
+  background: linear-gradient(
+    114deg,
+    transparent 18%,
+    #fff7d824 28%,
+    #fff7d86b 39%,
+    transparent 40%,
+    #fff4ef26 43%,
+    #fff6cf52 48%,
+    transparent 68%
+  );
+}
+.exhibit:after {
+  content: "";
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px #fff9ea66;
+  background:
+    radial-gradient(
+      ellipse 40% 48% at var(--shine-x) var(--shine-y),
+      #fffce81a,
+      transparent
+    ),
+    linear-gradient(
+        116deg,
+        transparent 42%,
+        #ffffee0d 48%,
+        #fff9ec20 51%,
+        transparent 57%
+      )
+      var(--shine-x) 50% / 230% 100%;
+}
+.litProject .rimLight,
+.exhibit:focus-within .rimLight {
+  opacity: 0.55;
+}
+.litProject .exhibit:after,
+.exhibit.litProject:after {
+  opacity: 1;
+}
+.exhibit .viewer:after,
+.exhibit .replay:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1.5px;
+  background: radial-gradient(
+    ellipse 52% 60% at var(--shine-x) var(--shine-y),
+    #fff7cf,
+    var(--glint) 44%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+  opacity: 0.4;
+  transition: opacity 0.25s;
+}
+.litProject :is(.viewer, .replay):after,
+.exhibit:focus-within :is(.viewer, .replay):after {
+  opacity: 1;
+}
+.projectImage {
+  position: relative;
+}
+.expandImage {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: end;
+  z-index: 1;
+}
+.expandImage span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #15172bee;
+  border: 1px solid #fff8;
+  color: #fff8eb;
+  box-shadow: 0 3px 10px #0004;
+  border-radius: 50%;
+  transition: transform 0.22s;
+}
+.expandImage:hover span,
+.expandImage:focus-visible span {
+  transform: scale(1.06);
+  border-color: white;
+}
+.expandImage:focus-visible {
+  outline-offset: -3px;
+}
+dialog.imageZoom {
+  width: min(94vw, 1160px);
+  max-width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg);
+  overscroll-behavior: contain;
+}
+dialog.imageZoom > div {
+  padding: 0;
+}
+dialog.imageZoom .close {
+  top: 8px;
+  right: 8px;
+}
+.zoomBar {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 58px 0 14px;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+}
+.zoomBar strong {
+  margin-right: auto;
+  font-weight: 550;
+}
+.zoomBar output {
+  color: var(--pass);
+  min-width: 2em;
+  text-align: center;
+}
+.zoomBar button:disabled {
+  color: var(--muted);
+  opacity: 0.5;
+  cursor: default;
+}
+.imagePan {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: calc(
+    91dvh - 61px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+.imagePan:focus-visible {
+  outline-offset: -3px;
+}
+.imagePan img {
+  max-width: none;
+  display: block;
+}
+.projectNav a {
+  position: relative;
+  justify-content: center;
+  white-space: nowrap;
+}
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  background-size: 80% 1px;
+}
+.stages button {
+  min-height: 48px;
+}
+.projectIndex {
+  display: none;
+}
+@media (max-width: 899px) {
+  .feature h3 {
+    font-size: clamp(3rem, 13.7vw, 6rem);
+    margin-block: 12px 15px;
+  }
+  .model {
+    width: clamp(60px, 18vw, 93px);
+  }
+  #lab {
+    --lab-offset: 60px;
+    --lab-space: clamp(40px, 6.5svh, 58px);
+    padding-top: var(--lab-space);
+  }
+  .labTitle {
+    display: contents;
+  }
+  .labTitle h2 {
+    font-size: clamp(4.8rem, 20vw, 6.4rem);
+    margin: 0 0 22px;
+  }
+  .labTitle .orbitStop {
+    top: var(--lab-space);
+    height: clamp(100px, 30vw, 135px);
+  }
+  .labTitle .projectNav {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    justify-content: stretch;
+    gap: 2px;
+    position: sticky;
+    top: var(--nav);
+    z-index: 10;
+    width: 100%;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--surface) 97%, transparent);
+    box-shadow: 0 7px 20px #1512260e;
+  }
+  .labTitle .projectNav:before {
+    content: "";
+    position: absolute;
+    inset: -4px -1px calc(100% + 1px);
+    background: var(--bg);
+    border-radius: 14px;
+    z-index: -2;
+  }
+  .labTitle .projectNav a {
+    isolation: isolate;
+    color: var(--secondary);
+    padding-inline: 5px;
+    min-height: 46px;
+    gap: 6px;
+    font-size: clamp(0.8rem, 3.55vw, 1rem);
+    font-weight: 500;
+  }
+  .projectIndex {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: 13px;
+    z-index: -1;
+    background: var(--ink);
+    box-shadow: 0 3px 7px #0001;
+  }
+  .labTitle .projectNav a[aria-current] {
+    color: var(--bg);
+  }
+  .feature {
+    scroll-margin-top: var(--lab-offset);
+    padding-block: 36px 45px;
+    gap: 22px;
+  }
+  #lab .feature:first-of-type {
+    border: 0;
+  }
+  .feature .fact {
+    margin: 12px 0 16px;
+    font-size: 0.8rem;
+  }
+  .feature .actionSet {
+    gap: 6px 15px;
+    align-items: center;
+  }
+  .feature .featureInfo {
+    font-size: 0.76rem;
+    letter-spacing: 0.045em;
+  }
+  .feature .featureCopy p {
+    line-height: 1.56;
+  }
+  .exhibit,
+  .exhibit.pablo {
+    padding: clamp(10px, 3vw, 27px);
+  }
+  .deviceTitle {
+    gap: 4px;
+  }
+  .stages button {
+    min-width: 0;
+    padding-inline: 0;
+    min-height: 50px;
+  }
+  .study .two .replay .traceDisplay p {
+    margin-bottom: 0;
+  }
+  .traceDisplay p {
+    min-height: 6em;
+    text-wrap: pretty;
+  }
+  .feature .actionSet .btn {
+    width: auto;
+    flex: 1 1 auto;
+  }
+  .actionSet .projectLink {
+    min-height: 46px;
+  }
+  .feature .btn {
+    padding-inline: 14px;
+  }
+  .feature:has(.actionSet a:nth-child(3)) .actionSet .btn {
+    flex-basis: 100%;
+  }
+  .feature:has(.actionSet a:nth-child(3)) .actionSet {
+    justify-content: space-around;
+  }
+  .projectImage:has(.consoleShot) {
+    background: #131318;
+  }
+  .readout .consoleShot {
+    overflow: hidden;
+    mask-image: linear-gradient(black 70%, transparent 100%);
+  }
+  .expandImage {
+    inset: 0;
+    padding: 9px;
+    cursor: zoom-in;
+  }
+}
+@media (pointer: coarse) {
+  .readout .consoleShot {
+    overflow: hidden;
+    mask-image: linear-gradient(black 70%, transparent 100%);
+  }
+  .expandImage {
+    inset: 0;
+    padding: 9px;
+  }
+}
+@media (max-width: 379px) {
+  .labTitle .projectNav a {
+    font-size: clamp(0.745rem, 3.42vw, 0.82rem);
+    padding-inline: 2px;
+    gap: 4px;
+  }
+  .labTitle .projectNav svg {
+    width: 14px;
+    height: 14px;
+  }
+  .feature .featureInfo {
+    font-size: 0.69rem;
+  }
+  .feature .projectLink,
+  .feature .btn {
+    font-size: 0.86rem;
+  }
+  .viewer .deviceTitle {
+    font-size: 0.74rem;
+  }
+  .replay {
+    padding-inline: 10px;
+  }
+  .traceDisplay span {
+    font-size: 0.76rem;
+  }
+}
+@media (max-width: 339px) {
+  .labTitle .projectNav svg {
+    display: none;
+  }
+  .replay .deviceTitle {
+    font-size: 0.69rem;
+  }
+  .pablo .deviceTitle {
+    font-size: 0.72rem;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) and (max-width: 899px) {
+  .labTitle .projectNav {
+    position: relative;
+    top: auto;
+  }
+  #lab {
+    --lab-offset: 0px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exhibit .viewer,
+  .exhibit .replay,
+  .feature:is(.litProject, :focus-within) .model svg {
+    transform: none !important;
+    scale: 1;
+  }
+  .foilStrip {
+    display: none;
+  }
+}

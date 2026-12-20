@@ -1,0 +1,123 @@
+.solarCorona {
+  display: none;
+}
+[data-sweep] .solarCorona {
+  display: block;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--corona-size);
+  height: var(--corona-size);
+  color: #ff8641;
+  view-transition-name: flare;
+}
+[data-sweep="dusk"] .solarCorona {
+  color: #82abff;
+}
+::view-transition-group(flare) {
+  z-index: 3;
+  animation: none;
+}
+::view-transition-new(flare) {
+  animation: none;
+  mix-blend-mode: normal;
+  transform-origin: 50% 50%;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
+}
+::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+[data-sweep] *,
+[data-sweep] *:before,
+[data-sweep] *:after {
+  transition-duration: 0s !important;
+}
+.theme {
+  position: relative;
+  color: var(--pass);
+}
+.horizonSwitch {
+  border: 1px solid color-mix(in srgb, var(--pass) 44%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(
+    color-mix(in srgb, var(--pass) 16%, transparent),
+    transparent 80%
+  );
+  transition:
+    box-shadow 0.3s,
+    transform 0.35s;
+}
+.theme:is(:hover, :focus-visible) .horizonSwitch {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--pass) 30%, transparent);
+  transform: rotate(25deg);
+}
+[data-theme="light"] .theme {
+  color: #263b6d;
+}
+[data-theme="light"] .horizonSwitch {
+  border-color: #40558765;
+  background: #455db712;
+}
+[data-theme="light"] .field {
+  background: radial-gradient(ellipse at 70% 87%, #ffc67924, transparent 44%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme:is(:hover, :focus-visible) .horizonSwitch {
+    transform: none;
+  }
+}
+.starChart {
+  width: 105%;
+  left: -2.5%;
+  top: -6%;
+  position: absolute;
+  color: var(--sky);
+  overflow: visible;
+  mask-image: radial-gradient(ellipse, #000 58%, transparent 76%);
+}
+.starlight {
+  fill: var(--ink);
+}
+.starlight path {
+  animation: glimmer 4.8s ease-in-out infinite;
+}
+@keyframes glimmer {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  48% {
+    opacity: 1;
+  }
+}
+[data-theme="light"] .starChart {
+  opacity: 0.53;
+  color: var(--pass);
+}
+[data-theme="light"] .starChart .starlight {
+  fill: var(--pass);
+}
+[data-theme="light"] .starChart .starlight circle {
+  display: none;
+}
+[data-theme="light"] .starChart path {
+  animation: none;
+}
+
+[data-theme="dark"] #home:before {
+  background:
+    radial-gradient(ellipse 43% 66% at 73% 39%, #5d689a3a, transparent 78%),
+    radial-gradient(ellipse 38% 45% at 78% 75%, #e6734326, transparent 84%);
+}
+[data-theme="light"] #home:before {
+  background: radial-gradient(
+    ellipse 48% 68% at 78% 48%,
+    #ffb9554a,
+    transparent 78%
+  );
+}

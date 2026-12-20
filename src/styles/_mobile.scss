@@ -1,0 +1,119 @@
+@media (pointer: coarse), (max-width: 767px) {
+  .quick,
+  .command,
+  footer button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 1100px) {
+  header nav.row {
+    margin-left: 3vw;
+  }
+}
+@media (max-width: 899px) {
+  .two,
+  #about {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .history article {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-left: 28px;
+  }
+  .socials span {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  header {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .block {
+    padding-block: 60px;
+  }
+  .block h2 {
+    font-size: clamp(3.15rem, 12vw, 4.4rem);
+    overflow-wrap: anywhere;
+  }
+  .block h2.label {
+    font-size: 0.875rem;
+  }
+  #contact h2 {
+    font-size: clamp(3rem, 13vw, 5rem);
+  }
+  #contact {
+    min-height: 75svh;
+  }
+  .address {
+    gap: 3px;
+    font-size: clamp(1rem, 5.3vw, 1.7rem);
+  }
+  .socials {
+    gap: 18px;
+  }
+  footer {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  footer .mono {
+    font-size: 0.8rem;
+  }
+  .menu nav {
+    font-size: clamp(2rem, 7svh, 3.25rem);
+  }
+  .menu nav a {
+    min-height: 44px;
+  }
+  .summary button {
+    margin-left: 0;
+  }
+  .summary .row {
+    gap: 15px;
+    overflow-wrap: anywhere;
+  }
+  .study h1 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 480px) {
+  dialog.palette > div {
+    padding: 28px 14px 12px;
+  }
+  .palette input {
+    font-size: 1rem;
+  }
+  [cmdk-item] kbd {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 420px) {
+  .summary .row a,
+  .summary .row button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .inspect output {
+    font-size: 0.75rem;
+  }
+}
+@media (max-width: 767px) {
+  .field {
+    opacity: 0.52;
+    mask-image: linear-gradient(
+      black 0 55%,
+      rgba(0, 0, 0, 0.38) 76%,
+      black 96%
+    );
+  }
+  .history h3,
+  .next .display,
+  .study h1 {
+    max-width: 100%;
+    text-wrap: balance;
+  }
+  .next .display {
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
+  }
+}

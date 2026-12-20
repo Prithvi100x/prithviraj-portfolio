@@ -1,0 +1,315 @@
+#about {
+  align-items: center;
+}
+#about > div {
+  min-width: 0;
+}
+#about .chapterLabel {
+  margin-bottom: clamp(20px, 2.4vw, 45px);
+  font-size: 0.87rem;
+}
+#about .bio {
+  letter-spacing: -0.03em;
+  max-width: none;
+  text-wrap: initial;
+}
+.bioLead,
+.bio em {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
+.bio em {
+  position: relative;
+  color: var(--pass);
+}
+.inkLine {
+  width: 102%;
+  position: absolute;
+  left: -1%;
+  height: 0.34em;
+  bottom: -0.26em;
+  color: var(--ember);
+  pointer-events: none;
+  overflow: visible;
+  transition: filter 0.35s;
+}
+.bio:hover .inkLine {
+  filter: drop-shadow(
+    0 0 6px color-mix(in srgb, var(--ember) 48%, transparent)
+  );
+}
+#about .bioDetail {
+  margin: clamp(32px, 3.2vw, 70px) 0 0;
+  max-width: 47ch;
+  font-size: clamp(1.05rem, 1.52vw, 1.95rem);
+  line-height: 1.55;
+  letter-spacing: -0.016em;
+}
+.bioDetail strong,
+.bioProjects strong {
+  font-weight: 570;
+  color: var(--ink);
+}
+.outcome mark {
+  background: linear-gradient(
+      color-mix(in srgb, var(--signal, var(--pass)) 20%, transparent) 0 0
+    )
+    0 98%/100% 0.38em no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 0.35s;
+}
+.outcome mark {
+  color: var(--ink);
+  font-weight: 570;
+}
+.outcome:hover mark {
+  background-size: 100% 85%;
+}
+.bioProjects {
+  max-width: 44em;
+  border-top: 1px solid var(--line);
+}
+.bioProjects a {
+  --hue: var(--pass);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 28px);
+  font-size: clamp(1rem, 1.24vw, 1.64rem);
+  color: var(--secondary);
+  line-height: 1.45;
+  padding: clamp(15px, 1.2vw, 26px) 1px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--hue) 10%, transparent)
+    )
+    0 0/0% 100% no-repeat;
+  transition:
+    background-size 0.38s,
+    border-color 0.35s;
+}
+.bioProjects a:nth-child(2),
+.now:nth-of-type(2) {
+  --hue: var(--sky);
+}
+.bioProjects a:last-child,
+.now:last-child {
+  --hue: var(--aqua);
+}
+.bioProjects .mark,
+.bioProjects svg:last-child,
+.now > svg {
+  color: var(--hue, var(--pass));
+}
+.bioProjects a:is(:hover, :focus-visible, :active) {
+  background-size: 100% 100%;
+  border-bottom-color: var(--hue);
+}
+.bioProjects a:is(:hover, :focus-visible, :active) strong {
+  color: var(--hue);
+}
+.bioProjects a:is(:hover, :focus-visible, :active) svg:last-child {
+  transform: translate(-6px, 2px) rotate(45deg);
+}
+.rightNow {
+  position: relative;
+}
+.rightNow .now {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  padding-block: clamp(12px, 1.15vw, 24px);
+}
+.rightNow .now svg {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0.25em;
+  transition: transform 0.3s;
+}
+.rightNow .now:hover svg {
+  transform: translateY(-3px) rotate(-12deg);
+}
+.rightNow .now:hover .mono {
+  color: var(--hue, var(--pass));
+}
+.rightNow .now p {
+  line-height: 1.5;
+}
+#about .spinner {
+  margin-bottom: clamp(68px, 5vw, 124px);
+}
+.spinner .bearing {
+  width: 100cqmin;
+  height: 100cqmin;
+  border-radius: 50%;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  box-shadow: 0 0 60px color-mix(in srgb, var(--ember) 7%, transparent);
+}
+.bearing:before,
+.bearing:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-conic-gradient(
+    var(--muted) 0 0.4deg,
+    transparent 0.4deg 5deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 93%,
+    black 94% 99.5%,
+    transparent
+  );
+  opacity: 0.55;
+}
+.bearing:after {
+  background: repeating-conic-gradient(
+    var(--pass) 0 0.6deg,
+    transparent 0.6deg 45deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 89%,
+    black 90% 99%,
+    transparent
+  );
+  opacity: 1;
+}
+.bearing i {
+  position: absolute;
+  left: calc(50% - 3px);
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--pass);
+  box-shadow: 0 0 12px var(--ember);
+}
+.bearing i + i {
+  top: auto;
+  bottom: -3px;
+  background: var(--sky);
+  box-shadow: 0 0 12px var(--sky);
+}
+@media (max-width: 899px) {
+  #about .bio {
+    font-size: clamp(2.35rem, 10.25vw, 5.8rem);
+  }
+  #about .bioDetail {
+    max-width: 53ch;
+  }
+  #about .bioProjects {
+    max-width: none;
+  }
+  .rightNow .now p {
+    margin-top: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #about .spinner {
+    display: none;
+  }
+}
+
+.bioDetail strong {
+  white-space: nowrap;
+}
+.bioProjects a > span {
+  text-wrap: balance;
+}
+
+/* The highlight moves underneath the words. All the details are readable
+   before any script runs, with no movement when reduced motion is on. */
+#about .bioDetail strong {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+.bioDetail strong:nth-child(2) {
+  --hue: var(--sky);
+}
+.bioDetail strong:nth-child(3) {
+  --hue: var(--aqua);
+}
+.bioDetail strong:before {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  bottom: 0;
+  left: -1%;
+  width: var(--ink-width, 100%);
+  height: 0.49em;
+  background: color-mix(in srgb, var(--hue, var(--pass)) 28%, transparent);
+  clip-path: polygon(1% 10%, 100% 0, 98% 85%, 0 100%);
+  transition: height 0.3s;
+}
+.bioDetail strong:hover:before {
+  height: 1.1em;
+}
+#about .bioNote {
+  position: relative;
+  max-width: 56ch;
+  margin: clamp(15px, 1.35vw, 30px) 0 clamp(22px, 2vw, 38px);
+  padding-left: 1em;
+  line-height: 1.53;
+  font-size: clamp(1rem, 1.17vw, 1.6rem);
+}
+.bioNote:before {
+  content: "";
+  position: absolute;
+  inset: 0.12em auto 0.12em 0;
+  width: 2px;
+  transform-origin: top;
+  transform: scaleY(var(--note-line, 1));
+  background: linear-gradient(var(--pass), var(--sky));
+}
+.bioProjects a,
+.rightNow .now {
+  position: relative;
+  isolation: isolate;
+}
+.bioProjects a:before,
+.rightNow .now:before {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--illumination, 0);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--hue, var(--pass)) 12%, transparent),
+    transparent 88%
+  );
+}
+.bioProjects a:after,
+.rightNow .now:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 24%;
+  height: 1px;
+  transform: translateX(calc(var(--sweep-x, 0%) * 4.1667));
+  opacity: var(--illumination, 0);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--hue, var(--pass)),
+    transparent
+  );
+  filter: drop-shadow(0 0 3px var(--hue, var(--pass)));
+}
+.bioProjects a,
+.rightNow .now {
+  overflow: clip;
+}

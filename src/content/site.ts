@@ -1,0 +1,582 @@
+export const site = {
+  name: "Prithviraj",
+  role: "AI Software Engineer",
+  pitch: "I build AI systems that run on real hardware and prove they work.",
+  email: "prithvirajb2006@gmail.com",
+  resume: "/Prithviraj_B_Resume.pdf",
+  links: {
+    GitHub: "https://github.com/Prithvi100x",
+    LinkedIn: "https://www.linkedin.com/in/prithviraj-b-a09650259/",
+    X: "https://x.com/Prithviraj2439",
+  },
+  tests: 559,
+  city: "Chennai",
+  title: "Proof of Work",
+  available: "Available now",
+  passing: "Build passing",
+  cta: "Explore the Lab",
+  cv: "Resume",
+  offer:
+    "Open to full-time roles and internships. Available immediately in Chennai or remotely.",
+} as const;
+export const nav = {
+  about: "About",
+  lab: "Lab",
+  experience: "Experience",
+  stack: "Stack",
+  contact: "Contact",
+};
+export const ui = {
+  skip: "Skip to content",
+  home: "Home",
+  menu: "Menu",
+  close: "Close",
+  quick: "30s view",
+  full: "Full view",
+  theme: "Switch theme",
+  day: "Switch to light mode",
+  night: "Switch to dark mode",
+  top: "Back to top",
+  command: "Commands",
+  build: "How this was built with Codex",
+  stamp: "built with codex · next.js",
+  col: "col",
+  gutter: "gutter",
+  place: "Chennai, India",
+  scanToggle: "Toggle portrait mesh",
+  hoverScan: "Hover to scan",
+  tapScan: "Tap to scan",
+  meshActive: "Mesh active",
+  meshOff: "Hide mesh",
+  focusScan: "Press Enter to scan",
+  scroll: "Scroll to explore",
+  portrait: "Prithviraj in a suit and tie",
+  snapshot: "Pablo snapshot",
+  passed: "passed",
+  ist: "IST",
+};
+export const copy = {
+  about: {
+    title: "About me",
+    start: "I build tools that",
+    emphasis: "check their own work.",
+    home: "I’m based in",
+    city: site.city,
+    study: ", where I study computer science at",
+    school: "SRM",
+    and: "and data science at",
+    college: "IIT Madras",
+    internship:
+      "At FlyRank, I built AI workflows for research and drafting. I checked the model’s output before it went into a report.",
+    projects: [
+      "helped a local 4B model solve 16 of 16 coding tasks.",
+      "tests proposed fixes before a staged rollout.",
+      "delivers procurement reports in five languages.",
+    ],
+  },
+  now: "Right now",
+  current: [
+    ["Building", "Local coding agents and verification tools"],
+    ["Learning", "Data science at IIT Madras, Diploma level"],
+    ["Community", "100xDevs · Full Stack, DevOps, DSA and AI/ML"],
+  ],
+
+  experience: "Experience & education",
+  lab: "Lab",
+  stack: "Tools in action",
+  reference: "Open reference in a new tab",
+  toolLinks: "Tool documentation and guides",
+  portfolioTech: "Tools behind this site",
+  stackTip:
+    "Select a skill to see where I used it. Follow the arrow to open its reference, or pick a project for the case study.",
+  related: "Related work",
+  other: "Also in my toolkit",
+  projectsCount: ["project", "projects"],
+  career: "My path",
+
+  careerMap: "Jump to a role or degree",
+  usedIn: "Used in",
+  skills: "Skills",
+  spin: "Spin the gyroscope",
+  codeRun: "Example",
+  runSteps: [
+    ["Plan", "Locate the failing check."],
+    ["Edit", "Draft a patch in a sandbox."],
+    ["Test", "The first patch fails a check."],
+    ["Retry", "Revise the patch and run the suite again."],
+    ["Pass", "Accept the change after verification."],
+  ],
+  runAgain: "Replay",
+  contact: "Let’s build",
+  em: "together",
+  end: ".",
+  copied: "Email copied",
+  copy: "Copy email",
+  mail: "Email me",
+  failed: "Copy unavailable. Select the address or email me directly.",
+  proof: [
+    "559 tests",
+    "mypy --strict",
+    "CI · Linux, macOS, Windows",
+    "Sandboxed parallel agents",
+  ],
+  bars: ["4B alone", "4B + Pablo"],
+  score: [81, 100],
+  tasks: [13, 16],
+  solved: "tasks solved",
+  scoreNote:
+    "I ran the same 4B model on 16 coding tasks, grading each by its outcome.",
+  study: "Read case study",
+  back: "Back to Lab",
+  next: "Next project",
+  problem: "Problem",
+  approach: "Approach",
+  result: "Result",
+  architecture: "How it works",
+  backStack: "Back to Stack",
+  tools: "Stack",
+  code: "Source code",
+  live: "Live project",
+  docs: "Results",
+  enlarge: "Expand screenshot",
+  larger: "Zoom in",
+  smaller: "Zoom out",
+  screenshot: "Pablo terminal session with two approval prompts",
+  preview: "Project workflow",
+  invalid: "test failed: route not found",
+  fix: "Run fix, go home",
+  repo: "GitHub",
+  chemScreen: "ChemAxis landing page for multilingual chemical market reports",
+  labCaption: "Selected projects",
+  replay: "Incident replay · simulated test",
+  trace: "Read the test report",
+  reportUrl:
+    "https://github.com/Prithvi100x/Agent-s-Doc/blob/main/docs/results/phase3-e2e.md",
+  features: [
+    [
+      "Local coding agent",
+      "I gave a local AI model 16 coding tasks. It solved 13 on its own. With Pablo testing each change in an isolated workspace and retrying failures, it solved all 16.",
+      "559 passing tests · resume snapshot",
+    ],
+    [
+      "Agent reliability",
+      "When an AI agent fails, Agent’s Doc turns the failure into a test and proposes a fix. It checks for new errors, extra cost and hard-coded answers before asking a human to approve the rollout.",
+      "5% → 25% → 50% → 100% · automatic rollback",
+    ],
+    [
+      "Chemical market intelligence",
+      "I built ChemAxis for buyers sourcing chemicals from China. They choose a chemical and a language, then download a PDF covering prices, supply risks and forecasts.",
+      "English · العربية · Deutsch · Français · 中文",
+    ],
+  ],
+  incident: [
+    [
+      "Catch",
+      "13",
+      "failed runs",
+      "A tool returned incomplete output. Thirteen failures were grouped into one incident in 11 seconds.",
+    ],
+    [
+      "Learn",
+      "1",
+      "incident",
+      "The recorded traces became repeatable tests so the team could reproduce the failure.",
+    ],
+    [
+      "Fix",
+      "3",
+      "proposals",
+      "The investigator used the failing traces to propose three ways to repair the agent.",
+    ],
+    [
+      "Prove",
+      "10%",
+      "cost limit",
+      "The gate checked for regressions and higher costs. Two attempts to hard-code answers were rejected.",
+    ],
+    [
+      "Ship",
+      "5%",
+      "initial rollout",
+      "A human approved the change for 5% of traffic. The audit trail links the release back to the original incident.",
+    ],
+  ],
+  labJump: "Jump to project",
+  terminal: "Terminal",
+  benchmark: "Results",
+  report: "How it works",
+  website: "Website",
+  chemPipeline: [
+    [
+      "01",
+      "Market data",
+      "Price histories, supply signals and forecasts come together in one report.",
+    ],
+    [
+      "02",
+      "Language selection",
+      "The reader picks one of five languages. If generation fails, the pipeline can switch models within three attempts.",
+    ],
+    [
+      "03",
+      "PDF delivery",
+      "The API streams a personalized PDF with the market outlook and key risks.",
+    ],
+  ],
+};
+export type Project = {
+  slug: string;
+  name: string;
+  year: number;
+  summary: string;
+  problem: string;
+  approach: string;
+  result: [string, string, string];
+  flow: string[];
+  stack: string[];
+  links: [string, string][];
+};
+const repo = site.links.GitHub + "/";
+export const projects: Project[] = [
+  {
+    slug: "pablo",
+    name: "Pablo",
+    year: 2026,
+    summary:
+      "A coding harness that took a local 4B model from 13 to 16 solved tasks out of 16.",
+    problem:
+      "A small model can write a plausible patch and declare success while the tests still fail. I wanted a local agent that could tell the difference.",
+    approach:
+      "Pablo rebuilds the prompt from structured state for each turn. It tests a draft in a sandbox, rolls back edits that make the score worse, and requires a passing check before accepting completion. Parallel agents can work in separate sandboxes, with Claude Code available as a second engine.",
+    result: [
+      "On my 16-task evaluation, the raw model solved 13 tasks. With Pablo, ",
+      "the same model solved all 16",
+      ". The separate test suite had 559 passing tests at the time of my resume.",
+    ],
+    flow: [
+      "Task",
+      "Context budget",
+      "Ollama · 4B",
+      "Sandbox",
+      "Verify or retry",
+    ],
+    stack: [
+      "Python",
+      "asyncio",
+      "LLM agents",
+      "Ollama",
+      "Evals",
+      "pytest",
+      "mypy",
+      "GitHub Actions",
+      "Linux",
+      "Typer",
+      "Pydantic",
+    ],
+    links: [[copy.code, repo + "pablo"]],
+  },
+  {
+    slug: "agents-doc",
+    name: "Agent’s Doc",
+    year: 2026,
+    summary:
+      "Catches agent failures, turns them into regression tests and rolls out approved fixes in stages.",
+    problem:
+      "A broken tool call or a prompt change can quietly degrade an agent. By the time someone notices, it can be difficult to reproduce the failing run.",
+    approach:
+      "Agent’s Doc traces calls and turns a failure into a test. An investigator proposes up to three fixes. The gate rejects regressions, hard-coded answers and cost increases above 10%. A passing fix moves through 5%, 25%, 50% and 100% of traffic.",
+    result: [
+      "In a simulated test, 13 failed runs surfaced as ",
+      "one incident within 11 seconds",
+      ". After human approval, the verified fix reached 5% of traffic. Each rollout links back to the original failure. If performance worsens during the canary, the system rolls back automatically and leaves a trace for human review.",
+    ],
+    flow: [
+      "Trace",
+      "Reproduce",
+      "Propose fixes",
+      "Eval gate",
+      "Canary rollout",
+    ],
+    stack: [
+      "Python",
+      "LLM agents",
+      "Evals",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "OpenTelemetry",
+      "Docker",
+    ],
+    links: [
+      [copy.code, repo + "Agent-s-Doc"],
+      [copy.docs, "https://prithvi100x.github.io/Agent-s-Doc/"],
+    ],
+  },
+  {
+    slug: "chemaxis",
+    name: "ChemAxis",
+    year: 2026,
+    summary:
+      "Brings chemical prices, supply-chain signals and AI forecasts into a procurement report.",
+    problem:
+      "Buyers sourcing chemicals from China need local market data in a language they can read. Prices alone leave out supply risks and the outlook for their next order.",
+    approach:
+      "I built a React interface backed by Express and MongoDB Atlas. A three-attempt LLM pipeline switches to a fallback model on failure. Compound indexes support lookups, while Google OAuth and rate limits control access.",
+    result: [
+      "Buyers can generate a personalized PDF in ",
+      "English, Arabic, German, French or Chinese",
+      ". The frontend runs on Vercel and the backend on Render.",
+    ],
+    flow: [
+      "Market data",
+      "MongoDB",
+      "Express API",
+      "LLM forecast",
+      "PDF report",
+    ],
+    stack: [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Express",
+      "MongoDB",
+      "REST APIs",
+      "Vercel",
+      "Render",
+    ],
+    links: [
+      [copy.live, "https://chemaxislabs.vercel.app"],
+      [copy.code, repo + "Chemaxis"],
+    ],
+  },
+  {
+    slug: "pan-card-extractor",
+    name: "PAN Card Extractor",
+    year: 2026,
+    summary: "Extracts a name, date of birth and PAN number from noisy scans.",
+    problem:
+      "Noise and uneven contrast make fixed text regions difficult to read on scanned PAN cards.",
+    approach:
+      "I used OpenCV to reduce noise, threshold the image and find contours around regions of interest. The cropped regions feed a custom-trained neural network for character recognition. The extraction pipeline runs in Python, with a TypeScript frontend.",
+    result: [
+      "The pipeline returns ",
+      "three structured fields",
+      " from a scan. Image cleanup improved recognition on low-quality inputs during my deep learning internship.",
+    ],
+    flow: [
+      "Scan",
+      "OpenCV cleanup",
+      "Find regions",
+      "Neural OCR",
+      "Three fields",
+    ],
+    stack: ["Python", "OpenCV", "OCR", "TypeScript", "Vercel"],
+    links: [
+      [copy.live, "https://pan-card-extractor.vercel.app"],
+      [copy.code, repo + "Pan-Card-Extractor"],
+    ],
+  },
+  {
+    slug: "gap-coach",
+    name: "Gap Coach",
+    year: 2026,
+    summary:
+      "Compares a resume with a job description and explains which skills are missing.",
+    problem:
+      "A match score on its own gives a candidate little guidance on what to learn or explain more clearly.",
+    approach:
+      "I built the AI Resume Screening and Job Match Predictor during my internship at QSkill. It represents the resume and job description with TF-IDF, computes cosine similarity, and compares skills against a 136-skill dictionary.",
+    result: [
+      "The workflow ranks candidates by fit and ",
+      "identifies the specific gaps",
+      " a candidate can work on. I documented the design, method and results in my internship report.",
+    ],
+    flow: [
+      "Resume + role",
+      "TF-IDF",
+      "Similarity",
+      "Skill matching",
+      "Gap report",
+    ],
+    stack: ["NLP", "TF-IDF", "Cosine similarity"],
+    links: [],
+  },
+];
+export const labProjects = projects.slice(0, 3);
+export const timeline = [
+  [
+    "Jul – Sep 2026",
+    "AI Fluency Intern",
+    "FlyRank.ai",
+    "Refined prompts and built agent workflows for research and drafting. I verified model outputs before delivering reports.",
+  ],
+  [
+    "Jul – Aug 2026",
+    "AI/ML Intern",
+    "QSkill (SR India)",
+    "Built and evaluated the resume screening and job match predictor, then documented the method and results.",
+  ],
+  [
+    "May – Jun 2025",
+    "Data Science Intern · Deep Learning",
+    "Neural Transformers.AI",
+    "Built a Python and OpenCV pipeline that reads three fields from scanned PAN cards.",
+  ],
+  [
+    "2024 – 2028",
+    "BS in Data Science and Applications",
+    "IIT Madras",
+    "Completed the Foundation level. Currently at Diploma level.",
+  ],
+  [
+    "2024 – 2027",
+    "B.Sc. Computer Science",
+    "SRM Institute of Science and Technology",
+    "Ramapuram, Chennai.",
+  ],
+];
+export const groups = [
+  [
+    "AI & ML",
+    "LLM agents",
+    "Evals",
+    "Ollama",
+    "NLP",
+    "TF-IDF",
+    "Cosine similarity",
+    "OCR",
+    "OpenCV",
+  ],
+  [
+    "Backend",
+    "Python",
+    "asyncio",
+    "FastAPI",
+    "Express",
+    "REST APIs",
+    "Pydantic",
+    "SQLAlchemy",
+    "MongoDB",
+    "PostgreSQL",
+    "pytest",
+    "mypy",
+  ],
+  ["Frontend", "TypeScript", "React", "Vite"],
+  [
+    "Tools",
+    "GitHub Actions",
+    "Docker",
+    "Linux",
+    "Vercel",
+    "Render",
+    "OpenTelemetry",
+    "Typer",
+  ],
+];
+export const additional = [
+  "RAG",
+  "Next.js",
+  "Git",
+  "PyTorch",
+  "Node.js",
+  "C++",
+  "SQL",
+];
+export const tools = {
+  search: "Find a page or action",
+  none: "No matches",
+  inspect: "Inspect grid",
+  debug: "Wireframe · 8 seconds",
+  konami: "↑ ↑ ↓ ↓ ← → ← → B A",
+  console: "Developer console greeting",
+  hello: "Hello, engineer.",
+  error: "Visit the 404 page",
+  commits: "Commits",
+  components: "Component files",
+  lines: "Lines of source",
+  decisions: "Decisions",
+  audit: "Lighthouse",
+  unavailable: "No verified Lighthouse report yet.",
+  keys: "⌘ / Ctrl K",
+  core: "Python, TypeScript, FastAPI, LLM agents, Ollama, PostgreSQL",
+  phases: [
+    "Foundation",
+    "Layout and grid",
+    "Loader and hero",
+    "WebGL field",
+    "Portfolio sections",
+    "Case studies",
+    "Recruiter and developer tools",
+    "Theme transitions",
+    "Mobile layouts",
+    "Verification and metadata",
+  ],
+  fallback: "Static field",
+  fps: "FPS",
+  inspectPage: "Console greeting and GitHub",
+  gridInfo: "C04 / R12",
+};
+
+// Product documentation for tools, and reading material for general concepts.
+export const references: Record<string, string> = {
+  React: "https://react.dev/learn",
+  TypeScript: "https://www.typescriptlang.org/docs/",
+  Vite: "https://vite.dev/guide/",
+  Python: "https://docs.python.org/3/",
+  asyncio: "https://docs.python.org/3/library/asyncio.html",
+  Ollama: "https://docs.ollama.com/",
+  "LLM agents":
+    "https://www.anthropic.com/engineering/building-effective-agents",
+  Evals:
+    "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+  pytest: "https://docs.pytest.org/en/stable/",
+  mypy: "https://mypy.readthedocs.io/en/stable/",
+  "GitHub Actions": "https://docs.github.com/en/actions",
+  Linux: "https://docs.kernel.org/",
+  Typer: "https://typer.tiangolo.com/",
+  Pydantic: "https://docs.pydantic.dev/latest/",
+  FastAPI: "https://fastapi.tiangolo.com/",
+  SQLAlchemy: "https://docs.sqlalchemy.org/",
+  PostgreSQL: "https://www.postgresql.org/docs/",
+  OpenTelemetry: "https://opentelemetry.io/docs/",
+  Docker: "https://docs.docker.com/",
+  Express: "https://expressjs.com/",
+  MongoDB: "https://www.mongodb.com/docs/",
+  "REST APIs": "https://www.ibm.com/think/topics/rest-apis",
+  Vercel: "https://vercel.com/docs",
+  Render: "https://render.com/docs",
+  OpenCV: "https://docs.opencv.org/4.x/",
+  OCR: "https://www.ibm.com/think/topics/optical-character-recognition",
+  NLP: "https://www.ibm.com/think/topics/natural-language-processing",
+  "TF-IDF":
+    "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html",
+  "Cosine similarity":
+    "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html",
+  RAG: "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+  "Next.js": "https://nextjs.org/docs",
+  Git: "https://git-scm.com/docs",
+  PyTorch: "https://docs.pytorch.org/docs/main/",
+  "Node.js": "https://nodejs.org/en/docs",
+  "C++": "https://en.cppreference.com/w/cpp.html",
+  SQL: "https://www.postgresql.org/docs/current/tutorial-sql.html",
+  GSAP: "https://gsap.com/docs/v3/",
+  "Three.js": "https://threejs.org/docs/",
+  Motion: "https://motion.dev/docs/react",
+  Lenis: "https://lenis.darkroom.engineering/",
+  "React Three Fiber": "https://r3f.docs.pmnd.rs/getting-started/introduction",
+};
+export const featuredTech = [
+  ["Python", "Ollama", "pytest"],
+  ["FastAPI", "OpenTelemetry", "Docker"],
+  ["React", "Express", "MongoDB"],
+] as const;
+export const portfolioTech = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Three.js",
+  "React Three Fiber",
+  "GSAP",
+  "Motion",
+  "Lenis",
+];
